@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مولّد تقارير أداء طلاب 51Talk</title>
+  <title>Magic Mirror | أداة تقارير الطلاب الذكية</title>
+
+  <!-- 3D Magic Mirror Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='frame' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23fcd34d'/%3E%3Cstop offset='50%25' stop-color='%23d97706'/%3E%3Cstop offset='100%25' stop-color='%2392400e'/%3E%3C/linearGradient%3E%3CradialGradient id='glass' cx='35%25' cy='30%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23e0f2fe'/%3E%3Cstop offset='40%25' stop-color='%2338bdf8'/%3E%3Cstop offset='80%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%230b1e36'/%3E%3C/radialGradient%3E%3Cfilter id='shadow' x='-15%25' y='-15%25' width='130%25' height='130%25'%3E%3CfeDropShadow dx='0' dy='3' stdDeviation='2.5' flood-color='%230b1e36' flood-opacity='0.45'/%3E%3C/filter%3E%3C/defs%3E%3Crect x='4' y='4' width='56' height='56' rx='16' fill='%230b1e36'/%3E%3Cellipse cx='32' cy='28' rx='16' ry='20' fill='url(%23frame)' filter='url(%23shadow)'/%3E%3Cellipse cx='32' cy='28' rx='12.5' ry='16' fill='url(%23glass)'/%3E%3Cpath d='M25 18 Q29 14 34 15 Q27 20 24 30 Z' fill='%23ffffff' opacity='0.65'/%3E%3Crect x='29' y='46' width='6' height='10' rx='3' fill='url(%23frame)'/%3E%3Cpath d='M23 56 Q32 52 41 56 L39 58 L25 58 Z' fill='url(%23frame)'/%3E%3Cpath d='M48 12 L49.5 16 L53.5 17.5 L49.5 19 L48 23 L46.5 19 L42.5 17.5 L46.5 16 Z' fill='%23fde68a'/%3E%3Cpath d='M16 14 L17 16.5 L19.5 17.5 L17 18.5 L16 21 L15 18.5 L12.5 17.5 L15 16.5 Z' fill='%23bae6fd'/%3E%3C/svg%3E" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -36,8 +39,8 @@
   <!-- Chart.js for the Comparison Graph -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
-  <!-- html2canvas for High-Res PNG Export -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- html-to-image for crisp Arabic ligature rendering via SVG foreignObject -->
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
 
   <style>
     * {
@@ -48,25 +51,26 @@
       font-family: 'Cairo', 'Tajawal', sans-serif;
     }
 
-    /* Report Card container styling - always crisp light infographic theme for WhatsApp clarity */
+    /* Compact executive 900px card (~4:5 proportion) ideal for WhatsApp */
     #reportCard {
       background: linear-gradient(180deg, #f4f7fb 0%, #eef2f7 100%);
       color: #0f2540;
-      width: 100%;
-      max-width: 720px;
+      width: 900px;
+      max-width: 100%;
       margin: 0 auto;
       border-radius: 24px;
       overflow: hidden;
       box-shadow: 0 24px 60px -15px rgba(11, 30, 54, 0.25);
       border: 1px solid #dbe4ef;
       position: relative;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
     }
 
-    /* Decorative curved header */
+    /* Decorative curved header (compact height) */
     .report-header {
       background: radial-gradient(circle at 20% 20%, #1d406b 0%, #0b1e36 65%, #071527 100%);
       position: relative;
-      padding: 36px 28px 46px;
+      padding: 24px 28px 34px;
       text-align: center;
       color: #ffffff;
       overflow: hidden;
@@ -75,12 +79,12 @@
     .report-header::after {
       content: '';
       position: absolute;
-      bottom: -24px;
+      bottom: -22px;
       left: -5%;
       width: 110%;
-      height: 52px;
+      height: 44px;
       background: #f4f7fb;
-      border-top: 6px solid #e79e54;
+      border-top: 5px solid #e79e54;
       border-radius: 50% 50% 0 0 / 100% 100% 0 0;
     }
 
@@ -129,16 +133,35 @@
 
   <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-[1680px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-800 to-sky-600 flex items-center justify-center text-white shadow-md">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        <!-- 3D Magic Mirror Icon -->
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0b1e36] via-[#16365c] to-[#0284c7] flex items-center justify-center shadow-lg ring-1 ring-amber-400/40 shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-8 h-8">
+            <defs>
+              <linearGradient id="hdrFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fde68a"/>
+                <stop offset="50%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#92400e"/>
+              </linearGradient>
+              <radialGradient id="hdrGlass" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#e0f2fe"/>
+                <stop offset="45%" stop-color="#38bdf8"/>
+                <stop offset="85%" stop-color="#0284c7"/>
+                <stop offset="100%" stop-color="#0b1e36"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="32" cy="27" rx="16" ry="20" fill="url(#hdrFrame)"/>
+            <ellipse cx="32" cy="27" rx="12" ry="15.5" fill="url(#hdrGlass)"/>
+            <path d="M25 18 Q29 14 34 15 Q27 20 24 29 Z" fill="#ffffff" opacity="0.65"/>
+            <rect x="29" y="45" width="6" height="9" rx="3" fill="url(#hdrFrame)"/>
+            <path d="M22 55 Q32 51 42 55 L40 57.5 L24 57.5 Z" fill="url(#hdrFrame)"/>
+            <path d="M49 10 L50.5 14 L54.5 15.5 L50.5 17 L49 21 L47.5 17 L43.5 15.5 L47.5 14 Z" fill="#fde68a"/>
           </svg>
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">مولّد تقارير 51Talk الاحترافية</h1>
-          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">انسخ بيانات Magic Mirror → عدّل التفاصيل → حمّل صورة واتساب عالية الدقة</p>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">Magic Mirror | أداة تقارير الطلاب الذكية</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">انسخ بيانات الطالب ← عدّل التفاصيل ← حمّل أو انسخ صورة واتساب عالية الدقة</p>
         </div>
       </div>
 
@@ -156,7 +179,7 @@
 
         <!-- Copy Image Button -->
         <button id="copyImgBtn" type="button"
-          class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-300 dark:hover:bg-slate-700 text-sm font-bold transition cursor-pointer">
+          class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
           </svg>
@@ -182,11 +205,11 @@
   </div>
 
   <!-- Main Split Layout -->
-  <main class="max-w-[1600px] mx-auto p-4 sm:p-6">
+  <main class="max-w-[1680px] mx-auto p-4 sm:p-6">
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
 
       <!-- Right Column (in RTL): Controls, Smart Paste & Manual Editor -->
-      <section class="xl:col-span-5 space-y-4">
+      <section class="xl:col-span-4 space-y-4">
 
         <!-- Smart Paste Card -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
@@ -276,13 +299,7 @@
                     <input id="speakingRate" type="number" min="0" max="100" class="w-1/2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
                     <input id="exceedPercent" type="number" min="0" max="100" placeholder="يتفوق على %" title="نسبة التفوق على الطلاب" class="w-1/2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
                   </div>
-                  <input id="speakingSubtitle" type="text" placeholder="يتحدث جملة مقابل كل..." class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-xs" />
-                </div>
-                <!-- Attendance -->
-                <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50 space-y-2">
-                  <label class="block text-xs font-extrabold text-emerald-800 dark:text-emerald-300">استهلاك الحصص الشهرية</label>
-                  <input id="classesCount" type="number" min="0" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
-                  <input id="classesSubtitle" type="text" placeholder="بمعدل ... حصة شهرياً | آخر حصة منذ ..." class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-xs" />
+                  <input id="speakingSubtitle" type="text" placeholder="وصف معدل التحدث" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-xs" />
                 </div>
                 <!-- Preview -->
                 <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50 space-y-2">
@@ -290,34 +307,58 @@
                   <input id="previewRate" type="number" min="0" max="100" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
                   <input id="previewNote" type="text" placeholder="ملاحظة قصيرة" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-xs" />
                 </div>
+                <!-- Attendance / Classes -->
+                <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50 space-y-2">
+                  <label class="block text-xs font-extrabold text-emerald-800 dark:text-emerald-300">استهلاك الحصص</label>
+                  <input id="classesCount" type="number" min="0" max="100" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
+                  <input id="classesSubtitle" type="text" placeholder="تفاصيل الحضور" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-xs" />
+                </div>
               </div>
             </details>
 
-            <!-- Section: Graph Settings -->
-            <details class="group">
+            <!-- Section: Graph Settings (Smart Date Range Picker) -->
+            <details open class="group">
               <summary class="px-5 py-3 flex items-center justify-between cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
-                <span class="text-sm font-bold text-slate-800 dark:text-slate-200">بيانات الرسم البياني (Graph)</span>
+                <span class="text-sm font-bold text-slate-800 dark:text-slate-200">فترة الرسم البياني (Graph)</span>
                 <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
               </summary>
               <div class="px-5 pb-4 pt-1 space-y-3">
+                <!-- Quick Presets -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 ml-1">اختصار:</span>
+                  <button type="button" data-range-days="30" class="range-preset-btn px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-sky-900/50 text-slate-700 dark:text-slate-200 text-[11px] font-bold transition cursor-pointer">آخر شهر</button>
+                  <button type="button" data-range-days="60" class="range-preset-btn px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-sky-900/50 text-slate-700 dark:text-slate-200 text-[11px] font-bold transition cursor-pointer">آخر شهرين</button>
+                  <button type="button" data-range-days="90" class="range-preset-btn px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-sky-900/50 text-slate-700 dark:text-slate-200 text-[11px] font-bold transition cursor-pointer">آخر 3 شهور</button>
+                </div>
+
+                <!-- Date Range Inputs -->
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">من تاريخ</label>
+                    <input id="dateFrom" type="date" dir="ltr" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">إلى تاريخ</label>
+                    <input id="dateTo" type="date" dir="ltr" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  </div>
+                </div>
+
+                <!-- Number of session points on chart -->
+                <div class="flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-950 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
+                  <div class="flex-1">
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">عدد نقاط الحصص في الشارت</label>
+                    <input id="chartPointsSlider" type="range" min="4" max="30" value="18" class="w-full accent-sky-600 mt-1 cursor-pointer" />
+                  </div>
+                  <input id="chartPointsCount" type="number" min="4" max="30" value="18" class="w-14 text-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-1.5 py-1 text-xs font-extrabold" />
+                </div>
+
                 <div>
-                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">الشارة التعريفية داخل الرسم</label>
+                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">الشارة التعريفية أسفل الرسم</label>
                   <input id="graphBadgeText" type="text" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-semibold" />
                 </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">نقاط الطالب (أرقام مفصولة بفاصلة ، من 0.1 إلى 0.6)</label>
-                  <textarea id="studentCurveInput" rows="2" dir="ltr" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-mono"></textarea>
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">متوسط طلاب نفس المستوى (أرقام مفصولة بفاصلة)</label>
-                  <textarea id="avgCurveInput" rows="2" dir="ltr" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-mono"></textarea>
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">التواريخ (Labels مفصولة بفاصلة)</label>
-                  <textarea id="graphLabelsInput" rows="2" dir="ltr" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-mono"></textarea>
-                </div>
-                <button id="regenCurveBtn" type="button" class="text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer">
-                  توليد منحنى واقعي تلقائياً حسب معدل التحدث الحالي
+
+                <button id="regenCurveBtn" type="button" class="w-full py-2 rounded-xl bg-sky-50 dark:bg-sky-950/40 hover:bg-sky-100 dark:hover:bg-sky-900/50 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60 text-xs font-bold transition cursor-pointer">
+                  تحديث التواريخ والمنحنى حسب الفترة والحصص
                 </button>
               </div>
             </details>
@@ -345,13 +386,13 @@
       </section>
 
       <!-- Left Column (in RTL): Live Infographic Report Preview -->
-      <section class="xl:col-span-7 flex flex-col items-center">
-        <div class="w-full max-w-[720px] flex items-center justify-between mb-3 px-1">
+      <section class="xl:col-span-8 flex flex-col items-center overflow-x-auto pb-4">
+        <div class="w-full max-w-[900px] flex items-center justify-between mb-3 px-1">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span class="text-xs font-bold text-slate-600 dark:text-slate-300">معاينة حية للتقرير (الشكل النهائي عند التحميل)</span>
+            <span class="text-xs font-bold text-slate-600 dark:text-slate-300">معاينة حية للتقرير (أبعاد قياسية متناسقة جاهزة للواتساب)</span>
           </div>
-          <span class="text-[11px] text-slate-400 font-semibold">جاهز للمشاركة على واتساب</span>
+          <span class="text-[11px] text-slate-400 font-semibold">900px عرض قياسي</span>
         </div>
 
         <!-- THE EXPORTABLE REPORT CARD -->
@@ -360,22 +401,21 @@
           <!-- 1. Navy Decorative Header -->
           <div class="report-header">
             <div class="header-pattern"></div>
-            <!-- Small star SVG accents -->
-            <svg class="w-6 h-6 text-amber-400 absolute top-7 right-10 opacity-90" fill="currentColor" viewBox="0 0 24 24">
+            <svg class="w-6 h-6 text-amber-400 absolute top-6 right-12 opacity-90" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/>
             </svg>
-            <svg class="w-4 h-4 text-amber-300 absolute bottom-12 left-12 opacity-80" fill="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-amber-300 absolute bottom-10 left-14 opacity-80" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/>
             </svg>
 
             <div class="relative z-10">
-              <p class="text-amber-300/95 text-sm sm:text-base font-bold tracking-wide mb-1.5">
+              <p class="text-amber-300/95 text-sm font-bold tracking-wide mb-1">
                 تقرير متابعة الأداء الدراسي والمهارات
               </p>
-              <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
+              <h2 class="text-3xl font-black tracking-tight text-white mb-3">
                 الطالب: <span id="viewStudentName">Qoutshajan</span>
               </h2>
-              <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-white text-navy-900 px-5 py-2 rounded-full shadow-lg text-xs sm:text-sm font-extrabold">
+              <div class="inline-flex flex-wrap items-center justify-center gap-3 bg-white text-navy-900 px-5 py-1.5 rounded-full shadow-lg text-xs font-extrabold">
                 <span>المستوى الحالي: <span id="viewCurrentLevel" class="text-sky-700" dir="ltr">Level 1 - Unit 12</span></span>
                 <span class="text-slate-300">|</span>
                 <span>المستوى الأولي: <span id="viewInitialLevel" class="text-slate-600" dir="ltr">Level 1</span></span>
@@ -383,116 +423,114 @@
             </div>
           </div>
 
-          <!-- Body Padding -->
-          <div class="px-5 sm:px-7 pt-5 pb-6 space-y-5">
+          <!-- Body Padding (Compact executive layout) -->
+          <div class="px-6 pt-4 pb-5 space-y-4">
 
-            <!-- 2. Four Metric Cards (2x2 Grid) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- 2. Four Metric Cards in 1 clean horizontal row -->
+            <div class="grid grid-cols-4 gap-3">
 
               <!-- Card 1: Review Completion Rate -->
-              <div class="metric-card p-4 flex items-center justify-between gap-3 border-r-4 border-r-teal-500">
-                <div class="text-right space-y-1">
-                  <div class="text-sm font-extrabold text-navy-900">إتمام المراجعة</div>
-                  <div class="text-3xl font-black text-teal-600 leading-none">
-                    <span id="viewReviewRate">96</span><span class="text-xl">%</span>
-                  </div>
-                  <div class="inline-block bg-teal-50 text-teal-800 border border-teal-100 rounded-full px-2.5 py-0.5 text-[11px] font-bold">
-                    <span id="viewReviewNote">التزام ممتاز بالمراجعة الدورية</span>
+              <div class="metric-card p-3.5 border-t-4 border-t-teal-500 flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-navy-900">إتمام المراجعة</span>
+                  <div class="w-8 h-8 shrink-0 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
                   </div>
                 </div>
-                <div class="w-12 h-12 shrink-0 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                  </svg>
+                <div class="text-3xl font-black text-teal-600 leading-none">
+                  <span id="viewReviewRate">96</span><span class="text-lg">%</span>
+                </div>
+                <div class="bg-teal-50 text-teal-800 border border-teal-100 rounded-lg px-2 py-1 text-[10px] font-bold leading-tight">
+                  <span id="viewReviewNote">التزام ممتاز بالمراجعة الدورية</span>
                 </div>
               </div>
 
               <!-- Card 2: Speaking Rate -->
-              <div class="metric-card p-4 flex items-center justify-between gap-3 border-r-4 border-r-sky-600">
-                <div class="text-right space-y-1">
-                  <div class="text-sm font-extrabold text-navy-900">معدل التحدث والمشاركة</div>
-                  <div class="flex items-baseline gap-2 flex-wrap">
-                    <div class="text-3xl font-black text-navy-900 leading-none">
-                      <span id="viewSpeakingRate">44</span><span class="text-xl">%</span>
-                    </div>
-                    <span class="bg-sky-50 text-sky-700 border border-sky-200 rounded-full px-2 py-0.5 text-[10px] font-extrabold">
-                      يتفوق على <span id="viewExceedPercent">82</span>% من الطلاب
-                    </span>
-                  </div>
-                  <div id="viewSpeakingSubtitle" class="text-[11px] font-semibold text-slate-600">
-                    يتحدث جملة مقابل كل 1.3 جملة من المعلم
+              <div class="metric-card p-3.5 border-t-4 border-t-sky-600 flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-navy-900">معدل التحدث</span>
+                  <div class="w-8 h-8 shrink-0 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                    </svg>
                   </div>
                 </div>
-                <div class="w-12 h-12 shrink-0 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
-                  </svg>
+                <div class="flex items-baseline gap-1.5 flex-wrap">
+                  <span class="text-3xl font-black text-navy-900 leading-none"><span id="viewSpeakingRate">44</span><span class="text-lg">%</span></span>
+                  <span class="bg-sky-50 text-sky-700 border border-sky-200 rounded-full px-1.5 py-0.5 text-[9.5px] font-extrabold">
+                    يتفوق على <span id="viewExceedPercent">82</span>%
+                  </span>
+                </div>
+                <div id="viewSpeakingSubtitle" class="text-[10px] font-semibold text-slate-600 leading-tight">
+                  يتحدث جملة مقابل كل 1.3 جملة من المعلم
                 </div>
               </div>
 
               <!-- Card 3: Preview Completion Rate -->
-              <div class="metric-card p-4 flex items-center justify-between gap-3 border-r-4 border-r-amber-500">
-                <div class="text-right space-y-1">
-                  <div class="text-sm font-extrabold text-navy-900">إتمام التحضير</div>
-                  <div class="text-3xl font-black text-amber-600 leading-none">
-                    <span id="viewPreviewRate">46</span><span class="text-xl">%</span>
-                  </div>
-                  <div class="inline-block bg-amber-50 text-amber-800 border border-amber-100 rounded-full px-2.5 py-0.5 text-[11px] font-bold">
-                    <span id="viewPreviewNote">تحضير متوسط - يحتاج للتعزيز</span>
+              <div class="metric-card p-3.5 border-t-4 border-t-amber-500 flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-navy-900">إتمام التحضير</span>
+                  <div class="w-8 h-8 shrink-0 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
                   </div>
                 </div>
-                <div class="w-12 h-12 shrink-0 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                  </svg>
+                <div class="text-3xl font-black text-amber-600 leading-none">
+                  <span id="viewPreviewRate">46</span><span class="text-lg">%</span>
+                </div>
+                <div class="bg-amber-50 text-amber-800 border border-amber-100 rounded-lg px-2 py-1 text-[10px] font-bold leading-tight">
+                  <span id="viewPreviewNote">تحضير متوسط - يحتاج للتعزيز</span>
                 </div>
               </div>
 
               <!-- Card 4: Consistency & Attendance -->
-              <div class="metric-card p-4 flex items-center justify-between gap-3 border-r-4 border-r-emerald-500">
-                <div class="text-right space-y-1">
-                  <div class="text-sm font-extrabold text-navy-900">الاستمرارية والحضور</div>
-                  <div class="flex items-baseline gap-1.5">
-                    <span id="viewClassesCount" class="text-3xl font-black text-navy-900 leading-none">18</span>
-                    <span class="text-xs font-bold text-slate-600">حصة هذا الشهر</span>
-                  </div>
-                  <div class="inline-block bg-emerald-50 text-emerald-800 border border-emerald-100 rounded-full px-2.5 py-0.5 text-[11px] font-bold">
-                    <span id="viewClassesSubtitle">بمعدل 12 حصة شهرياً | آخر حصة منذ يوم</span>
+              <div class="metric-card p-3.5 border-t-4 border-t-emerald-500 flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-navy-900">الاستمرارية والحضور</span>
+                  <div class="w-8 h-8 shrink-0 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
                   </div>
                 </div>
-                <div class="w-12 h-12 shrink-0 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                  </svg>
+                <div class="flex items-baseline gap-1">
+                  <span id="viewClassesCount" class="text-3xl font-black text-navy-900 leading-none">18</span>
+                  <span class="text-[11px] font-bold text-slate-600">حصة</span>
+                </div>
+                <div class="bg-emerald-50 text-emerald-800 border border-emerald-100 rounded-lg px-2 py-1 text-[10px] font-bold leading-tight">
+                  <span id="viewClassesSubtitle">بمعدل 12 حصة شهرياً | آخر حصة منذ يوم</span>
                 </div>
               </div>
 
             </div>
 
             <!-- 3. Dual-Line Comparison Chart (Chart.js) -->
-            <div class="metric-card p-4 sm:p-5 relative">
-              <div class="text-center mb-3">
-                <h3 class="text-base font-extrabold text-navy-900">
+            <div class="metric-card p-4 relative">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <h3 class="text-sm font-extrabold text-navy-900">
                   منحنى معدل التحدث والمشاركة مقارنة بمتوسط الطلاب
                 </h3>
-                <div class="flex items-center justify-center gap-5 mt-1.5 text-xs font-bold">
+                <div class="flex items-center gap-4 text-[11px] font-bold">
                   <span class="inline-flex items-center gap-1.5 text-slate-700">
-                    <span class="w-3.5 h-1 rounded-full bg-[#3b82f6] inline-block"></span>
+                    <span class="w-3 h-1 rounded-full bg-[#3b82f6] inline-block"></span>
                     الطالب (<span id="legendStudentName">Qoutshajan</span>)
                   </span>
                   <span class="inline-flex items-center gap-1.5 text-slate-700">
-                    <span class="w-3.5 h-1 rounded-full bg-[#ec4899] inline-block"></span>
+                    <span class="w-3 h-1 rounded-full bg-[#ec4899] inline-block"></span>
                     متوسط طلاب نفس المستوى
                   </span>
                 </div>
               </div>
 
-              <div class="relative w-full h-[210px] sm:h-[235px]">
+              <div class="relative w-full h-[225px]" id="chartWrapper">
                 <canvas id="comparisonChart"></canvas>
               </div>
 
               <!-- Subtle Highlight Badge below chart -->
-              <div class="mt-3 flex justify-center">
+              <div class="mt-2.5 flex justify-center">
                 <div class="inline-flex items-center gap-1.5 bg-sky-50 border border-sky-200 text-sky-900 px-3.5 py-1 rounded-full text-[11px] font-extrabold">
                   <span>✨</span>
                   <span id="viewGraphBadge">أداء متميز: تفوق ملحوظ ومستمر في التفاعل الصوتي</span>
@@ -500,35 +538,40 @@
               </div>
             </div>
 
-            <!-- 4. Strengths Section -->
-            <div class="metric-card p-4 sm:p-5 border-r-4 border-r-emerald-500">
-              <h3 class="text-base font-extrabold text-navy-900 mb-3 flex items-center gap-2">
-                <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                </span>
-                أبرز نقاط القوة
-              </h3>
-              <ul id="viewStrengthsList" class="space-y-2 text-xs sm:text-sm font-semibold text-slate-700">
-                <!-- Populated by JS -->
-              </ul>
+            <!-- 4. Side-by-Side Strengths & Next Steps (Saves huge vertical height!) -->
+            <div class="grid grid-cols-2 gap-4">
+
+              <!-- Strengths Card -->
+              <div class="metric-card p-4 border-r-4 border-r-emerald-500">
+                <h3 class="text-sm font-extrabold text-navy-900 mb-2.5 flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  </span>
+                  أبرز نقاط القوة
+                </h3>
+                <ul id="viewStrengthsList" class="space-y-1.5 text-xs font-semibold text-slate-700">
+                  <!-- Populated by JS -->
+                </ul>
+              </div>
+
+              <!-- Next Steps Card -->
+              <div class="metric-card p-4 border-r-4 border-r-amber-500">
+                <h3 class="text-sm font-extrabold text-navy-900 mb-2.5 flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                  </span>
+                  خطوات التطوير والمتابعة
+                </h3>
+                <ul id="viewNextStepsList" class="space-y-1.5 text-xs font-semibold text-slate-700">
+                  <!-- Populated by JS -->
+                </ul>
+              </div>
+
             </div>
 
-            <!-- 5. Next Steps Section -->
-            <div class="metric-card p-4 sm:p-5 border-r-4 border-r-amber-500">
-              <h3 class="text-base font-extrabold text-navy-900 mb-3 flex items-center gap-2">
-                <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-                </span>
-                خطوات التطوير والمتابعة
-              </h3>
-              <ul id="viewNextStepsList" class="space-y-2 text-xs sm:text-sm font-semibold text-slate-700">
-                <!-- Populated by JS -->
-              </ul>
-            </div>
-
-            <!-- 6. Footer -->
-            <div class="text-center pt-1 pb-0.5">
-              <p class="text-xs sm:text-sm font-extrabold text-amber-700">
+            <!-- 5. Compact Footer -->
+            <div class="text-center pt-0.5">
+              <p class="text-xs font-extrabold text-amber-700">
                 مستمرون معكم خطوة بخطوة لدعم تميز <span id="viewFooterName">Qoutshajan</span>
               </p>
             </div>
@@ -562,16 +605,6 @@ Unit Diagnostic Completion Rate 0%
 Monthly average of completed classes 12Ders
 Teacher Preference: The teacher is not fixed. Prefer female teachers`;
 
-    const DEFAULT_LABELS = [
-      '10-03','10-06','10-09','10-14','10-17','10-25','10-29','11-09','11-11','11-19','11-21','11-26','12-04','12-10','12-13','12-18','12-20','12-23','12-26'
-    ];
-    const DEFAULT_STUDENT_CURVE = [
-      0.33, 0.52, 0.55, 0.58, 0.41, 0.46, 0.33, 0.44, 0.52, 0.51, 0.56, 0.40, 0.51, 0.56, 0.41, 0.36, 0.53, 0.37, 0.40
-    ];
-    const DEFAULT_AVG_CURVE = [
-      0.40, 0.38, 0.39, 0.38, 0.36, 0.38, 0.38, 0.37, 0.39, 0.37, 0.38, 0.36, 0.39, 0.38, 0.37, 0.37, 0.38, 0.39, 0.39
-    ];
-
     /* ================================================================
        DOM REFERENCES
     ================================================================ */
@@ -584,6 +617,12 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       copyImgBtn: document.getElementById('copyImgBtn'),
       themeToggle: document.getElementById('themeToggle'),
       regenCurveBtn: document.getElementById('regenCurveBtn'),
+
+      // Date Range Picker Controls
+      dateFrom: document.getElementById('dateFrom'),
+      dateTo: document.getElementById('dateTo'),
+      chartPointsSlider: document.getElementById('chartPointsSlider'),
+      chartPointsCount: document.getElementById('chartPointsCount'),
 
       // Form inputs
       studentName: document.getElementById('studentName'),
@@ -599,9 +638,6 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       previewRate: document.getElementById('previewRate'),
       previewNote: document.getElementById('previewNote'),
       graphBadgeText: document.getElementById('graphBadgeText'),
-      studentCurveInput: document.getElementById('studentCurveInput'),
-      avgCurveInput: document.getElementById('avgCurveInput'),
-      graphLabelsInput: document.getElementById('graphLabelsInput'),
       strengthsInput: document.getElementById('strengthsInput'),
       nextStepsInput: document.getElementById('nextStepsInput'),
 
@@ -626,6 +662,9 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
     };
 
     let comparisonChart = null;
+    let currentLabels = [];
+    let currentStudentData = [];
+    let currentAvgData = [];
 
     /* ================================================================
        TOAST HELPER
@@ -640,50 +679,87 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       window.__toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
         toast.classList.remove('flex');
-      }, 3000);
+      }, 3200);
     }
 
     /* ================================================================
-       CHART.JS INITIALIZATION & UPDATE
+       SMART DATE RANGE & REALISTIC CURVE GENERATOR
     ================================================================ */
-    function parseNumberArray(str, fallback) {
-      const arr = str.split(',').map(v => parseFloat(v.trim())).filter(v => !isNaN(v));
-      return arr.length >= 2 ? arr : fallback;
+    function formatDateISO(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
     }
 
-    function parseLabelArray(str, fallback) {
-      const arr = str.split(',').map(v => v.trim()).filter(Boolean);
-      return arr.length >= 2 ? arr : fallback;
+    function formatShortLabel(date) {
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${m}-${d}`;
+    }
+
+    function generateDatesAndCurves() {
+      const start = els.dateFrom.value ? new Date(els.dateFrom.value + 'T00:00:00') : new Date('2026-10-03T00:00:00');
+      const end = els.dateTo.value ? new Date(els.dateTo.value + 'T00:00:00') : new Date('2026-12-28T00:00:00');
+
+      const minTime = Math.min(start.getTime(), end.getTime());
+      const maxTime = Math.max(start.getTime(), end.getTime());
+      const span = Math.max(maxTime - minTime, 86400000);
+
+      let count = parseInt(els.chartPointsCount.value, 10) || 18;
+      count = Math.min(30, Math.max(4, count));
+
+      const labels = [];
+      for (let i = 0; i < count; i++) {
+        const ratio = count === 1 ? 0 : i / (count - 1);
+        const ts = minTime + ratio * span;
+        labels.push(formatShortLabel(new Date(ts)));
+      }
+
+      const speakingRatePercent = parseInt(els.speakingRate.value, 10) || 44;
+      const base = Math.min(0.55, Math.max(0.20, speakingRatePercent / 100));
+
+      const studentData = [];
+      const avgData = [];
+      for (let i = 0; i < count; i++) {
+        const wave = Math.sin(i * 1.1) * 0.08 + Math.cos(i * 0.55) * 0.04;
+        const val = Math.min(0.60, Math.max(0.18, base + wave));
+        studentData.push(Number(val.toFixed(2)));
+
+        const avgVal = 0.37 + Math.sin(i * 0.9) * 0.015;
+        avgData.push(Number(avgVal.toFixed(2)));
+      }
+
+      currentLabels = labels;
+      currentStudentData = studentData;
+      currentAvgData = avgData;
+      updateChart();
     }
 
     function updateChart() {
-      const labels = parseLabelArray(els.graphLabelsInput.value, DEFAULT_LABELS);
-      const studentData = parseNumberArray(els.studentCurveInput.value, DEFAULT_STUDENT_CURVE);
-      const avgData = parseNumberArray(els.avgCurveInput.value, DEFAULT_AVG_CURVE);
-
       const ctx = document.getElementById('comparisonChart').getContext('2d');
 
       if (comparisonChart) {
-        comparisonChart.data.labels = labels;
-        comparisonChart.data.datasets[0].data = studentData;
+        comparisonChart.data.labels = currentLabels;
+        comparisonChart.data.datasets[0].data = currentStudentData;
         comparisonChart.data.datasets[0].label = `الطالب (${els.studentName.value || 'Student'})`;
-        comparisonChart.data.datasets[1].data = avgData;
+        comparisonChart.data.datasets[1].data = currentAvgData;
         comparisonChart.update();
         return;
       }
 
-      const gradient = ctx.createLinearGradient(0, 0, 0, 220);
+      const gradient = ctx.createLinearGradient(0, 0, 0, 210);
       gradient.addColorStop(0, 'rgba(59, 130, 246, 0.22)');
       gradient.addColorStop(1, 'rgba(59, 130, 246, 0.01)');
 
       comparisonChart = new Chart(ctx, {
         type: 'line',
         data: {
-          labels,
+          labels: currentLabels,
           datasets: [
             {
               label: `الطالب (${els.studentName.value || 'Qoutshajan'})`,
-              data: studentData,
+              data: currentStudentData,
               borderColor: '#3b82f6',
               backgroundColor: gradient,
               borderWidth: 2.8,
@@ -696,7 +772,7 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
             },
             {
               label: 'متوسط طلاب نفس المستوى',
-              data: avgData,
+              data: currentAvgData,
               borderColor: '#ec4899',
               backgroundColor: 'transparent',
               borderWidth: 2.4,
@@ -712,7 +788,7 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          animation: { duration: 300 },
+          animation: { duration: 250 },
           plugins: {
             legend: { display: false },
             tooltip: {
@@ -737,29 +813,15 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
             x: {
               ticks: {
                 color: '#64748b',
-                maxRotation: 40,
-                minRotation: 25,
-                font: { size: 9.5, family: 'Cairo', weight: '600' }
+                maxRotation: 35,
+                minRotation: 20,
+                font: { size: 10, family: 'Cairo', weight: '600' }
               },
               grid: { display: false }
             }
           }
         }
       });
-    }
-
-    function generateRealisticCurve(speakingRatePercent) {
-      const base = Math.min(0.55, Math.max(0.2, speakingRatePercent / 100));
-      const count = DEFAULT_LABELS.length;
-      const pts = [];
-      for (let i = 0; i < count; i++) {
-        const wave = Math.sin(i * 1.15) * 0.08 + Math.cos(i * 0.6) * 0.04;
-        const val = Math.min(0.6, Math.max(0.18, base + wave));
-        pts.push(Number(val.toFixed(2)));
-      }
-      els.studentCurveInput.value = pts.join(', ');
-      updateChart();
-      showToast('تم توليد منحنى جديد بناءً على معدل التحدث');
     }
 
     /* ================================================================
@@ -770,7 +832,7 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       container.innerHTML = '';
       lines.forEach(line => {
         const li = document.createElement('li');
-        li.className = 'flex items-start gap-2.5';
+        li.className = 'flex items-start gap-2';
         const iconSvg = type === 'strength'
           ? `<span class="mt-0.5 w-4 h-4 rounded-full bg-emerald-500 text-white shrink-0 flex items-center justify-center">
                <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
@@ -821,7 +883,7 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
         return;
       }
 
-      // 1. Student Name (before "'s Learning Portrait")
+      // 1. Student Name
       const nameMatch = text.match(/([A-Za-z0-9\u0600-\u06FF\s_-]+?)'s\s+Learning\s+Portrait/i);
       if (nameMatch) {
         els.studentName.value = nameMatch[1].trim().split('\n').pop().trim();
@@ -842,12 +904,10 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       // 4. Monthly Speaking Rate
       const speakMatch = text.match(/Monthly Speaking Rate\s*(\d+)\s*%/i);
       if (speakMatch) {
-        const sr = parseInt(speakMatch[1], 10);
-        els.speakingRate.value = sr;
-        generateRealisticCurve(sr);
+        els.speakingRate.value = parseInt(speakMatch[1], 10);
       }
 
-      // 5. Exceeds X% of students (speaking)
+      // 5. Exceeds X% of students
       const exceedMatch = text.match(/Output exceeds\s*(\d+)\s*%\s*of students/i);
       if (exceedMatch) {
         els.exceedPercent.value = exceedMatch[1];
@@ -883,10 +943,14 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
             : 'يحتاج لتفعيل التحضير قبل الحصة';
       }
 
-      // 9. Class consumption this month
+      // 9. Class consumption this month -> also updates chart points count!
       const consumeMatch = text.match(/class consumption for the current month is\s*(\d+)/i);
       if (consumeMatch) {
-        els.classesCount.value = consumeMatch[1];
+        const count = parseInt(consumeMatch[1], 10);
+        els.classesCount.value = count;
+        const clamped = Math.min(30, Math.max(4, count));
+        els.chartPointsCount.value = clamped;
+        els.chartPointsSlider.value = clamped;
       }
 
       // 10. Monthly average & last class days ago
@@ -900,8 +964,7 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
         els.classesSubtitle.value = lastStr ? `${avgStr} | ${lastStr}` : avgStr;
       }
 
-      // 11. Build clean, parent-friendly Strengths & Next Steps
-      // (Explicitly NO mention of mobile/phone usage, NO internal notes, NO picture book)
+      // 11. Strengths & Next Steps (NO mobile mention, NO internal notes, NO picture book)
       const sName = els.studentName.value || 'الطالب';
       const strengths = [];
       if (parseInt(els.exceedPercent.value, 10) >= 60) {
@@ -933,21 +996,51 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       }
       els.nextStepsInput.value = nextSteps.join('\n');
 
+      generateDatesAndCurves();
       syncPreview();
       showToast('تم تحليل البيانات وتحديث التقرير بنجاح!');
     }
 
     /* ================================================================
-       EXPORT AS HIGH-RESOLUTION PNG (html2canvas)
+       EXPORT AS HIGH-RES PNG USING html-to-image (FIXES ARABIC TEXT!)
     ================================================================ */
-    async function captureReportCanvas() {
+    async function captureWithHtmlToImage(mode = 'dataUrl') {
       const card = document.getElementById('reportCard');
-      return await html2canvas(card, {
-        scale: 3, // Ultra-crisp for WhatsApp
-        useCORS: true,
-        backgroundColor: '#f4f7fb',
-        logging: false
-      });
+      const canvas = document.getElementById('comparisonChart');
+
+      // Wait for Google Fonts (Cairo) to be fully loaded
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+
+      // Snapshot Chart.js canvas as a crisp PNG <img> so SVG foreignObject always renders it cleanly
+      const tempImg = document.createElement('img');
+      tempImg.src = canvas.toDataURL('image/png', 1.0);
+      tempImg.style.width = '100%';
+      tempImg.style.height = '100%';
+      tempImg.style.objectFit = 'contain';
+      tempImg.style.display = 'block';
+
+      const prevDisplay = canvas.style.display;
+      canvas.style.display = 'none';
+      canvas.parentNode.appendChild(tempImg);
+
+      try {
+        const options = {
+          pixelRatio: 2.5,
+          cacheBust: true,
+          backgroundColor: '#f4f7fb',
+          width: 900
+        };
+
+        if (mode === 'blob') {
+          return await window.htmlToImage.toBlob(card, options);
+        }
+        return await window.htmlToImage.toPng(card, options);
+      } finally {
+        tempImg.remove();
+        canvas.style.display = prevDisplay;
+      }
     }
 
     els.downloadBtn.addEventListener('click', async () => {
@@ -956,13 +1049,13 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       els.downloadBtn.innerHTML = '<span>جاري تجهيز الصورة...</span>';
 
       try {
-        const canvas = await captureReportCanvas();
+        const dataUrl = await captureWithHtmlToImage('dataUrl');
         const link = document.createElement('a');
         const safeName = (els.studentName.value.trim() || 'Student').replace(/\s+/g, '_');
         link.download = `${safeName}_51Talk_Report.png`;
-        link.href = canvas.toDataURL('image/png', 1.0);
+        link.href = dataUrl;
         link.click();
-        showToast('تم تحميل التقرير كصورة عالية الدقة!');
+        showToast('تم تحميل التقرير بحروف عربية سليمة ودقة عالية!');
       } catch (err) {
         console.error(err);
         showToast('حدث خطأ أثناء تحميل الصورة، حاول مرة أخرى', '❌');
@@ -973,19 +1066,21 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
     });
 
     els.copyImgBtn.addEventListener('click', async () => {
+      const originalText = els.copyImgBtn.innerHTML;
+      els.copyImgBtn.disabled = true;
+      els.copyImgBtn.innerHTML = 'جاري النسخ...';
+
       try {
-        const canvas = await captureReportCanvas();
-        canvas.toBlob(async (blob) => {
-          if (!blob) return;
-          try {
-            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-            showToast('تم نسخ الصورة للحافظة! الصقها مباشرة في واتساب');
-          } catch {
-            showToast('المتصفح لا يدعم نسخ الصور مباشرة، استخدم زر التحميل', 'ℹ️');
-          }
-        });
-      } catch {
-        showToast('تعذر نسخ الصورة، استخدم زر التحميل PNG', '❌');
+        const blob = await captureWithHtmlToImage('blob');
+        if (!blob) throw new Error('Empty blob');
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        showToast('تم نسخ الصورة للحافظة! الصقها مباشرة في واتساب');
+      } catch (err) {
+        console.error(err);
+        showToast('المتصفح منع النسخ المباشر، استخدم زر تحميل PNG', 'ℹ️');
+      } finally {
+        els.copyImgBtn.disabled = false;
+        els.copyImgBtn.innerHTML = originalText;
       }
     });
 
@@ -1006,9 +1101,12 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       els.previewRate.value = '46';
       els.previewNote.value = 'تحضير متوسط - يحتاج للتعزيز';
       els.graphBadgeText.value = 'أداء متميز: تفوق ملحوظ ومستمر في التفاعل الصوتي';
-      els.graphLabelsInput.value = DEFAULT_LABELS.join(', ');
-      els.studentCurveInput.value = DEFAULT_STUDENT_CURVE.join(', ');
-      els.avgCurveInput.value = DEFAULT_AVG_CURVE.join(', ');
+
+      // Default Date Range: last ~2.5 months up to today (2026-12-28)
+      els.dateFrom.value = '2026-10-03';
+      els.dateTo.value = '2026-12-28';
+      els.chartPointsCount.value = '18';
+      els.chartPointsSlider.value = '18';
 
       els.strengthsInput.value = [
         'طلاقة وثقة عالية في التفاعل والتحدث مع المعلمين بالإنجليزية',
@@ -1023,6 +1121,7 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
         'تثبيت معلمة مناسبة ومواعيد منتظمة لزيادة الاستقرار والارتياح في التحدث'
       ].join('\n');
 
+      generateDatesAndCurves();
       syncPreview();
     }
 
@@ -1035,11 +1134,37 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       els.speakingRate, els.exceedPercent, els.speakingSubtitle,
       els.classesCount, els.classesSubtitle,
       els.previewRate, els.previewNote,
-      els.graphBadgeText, els.studentCurveInput, els.avgCurveInput, els.graphLabelsInput,
+      els.graphBadgeText,
       els.strengthsInput, els.nextStepsInput
     ];
 
     liveInputs.forEach(input => input.addEventListener('input', syncPreview));
+
+    // Date range & points count sync
+    els.dateFrom.addEventListener('change', generateDatesAndCurves);
+    els.dateTo.addEventListener('change', generateDatesAndCurves);
+
+    els.chartPointsSlider.addEventListener('input', () => {
+      els.chartPointsCount.value = els.chartPointsSlider.value;
+      generateDatesAndCurves();
+    });
+    els.chartPointsCount.addEventListener('input', () => {
+      els.chartPointsSlider.value = els.chartPointsCount.value;
+      generateDatesAndCurves();
+    });
+
+    // Quick Date Range Presets
+    document.querySelectorAll('.range-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const days = parseInt(btn.getAttribute('data-range-days'), 10);
+        const end = new Date('2026-12-28T00:00:00');
+        const start = new Date(end.getTime() - days * 86400000);
+        els.dateFrom.value = formatDateISO(start);
+        els.dateTo.value = formatDateISO(end);
+        generateDatesAndCurves();
+        showToast(`تم ضبط الفترة على ${btn.textContent.trim()}`);
+      });
+    });
 
     els.parseBtn.addEventListener('click', () => parseMagicMirrorText(els.rawPasteInput.value));
     els.clearPasteBtn.addEventListener('click', () => { els.rawPasteInput.value = ''; });
@@ -1049,7 +1174,8 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       showToast('تم تحميل بيانات المثال (Qoutshajan)');
     });
     els.regenCurveBtn.addEventListener('click', () => {
-      generateRealisticCurve(parseInt(els.speakingRate.value, 10) || 44);
+      generateDatesAndCurves();
+      showToast('تم تحديث تواريخ ومنحنى الشارت!');
     });
 
     // Dark / Light Mode Toggle
