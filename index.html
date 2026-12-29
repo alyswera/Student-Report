@@ -1081,9 +1081,14 @@
         return;
       }
 
-      // 1. Student Name
-      const nameMatch = raw.match(/([A-Za-z0-9_\s'-]+?)'s Learning Portrait/i);
-      if (nameMatch) els.studentName.value = nameMatch[1].trim();
+      // 1. Student Name (handles text right after "userAvatar" or on the same line)
+      const nameAfterAvatar = raw.match(/userAvatar\s*([^\n\r']+?)\s*'s\s+Learning\s+Portrait/i);
+      const nameFallback = raw.match(/([A-Za-z0-9_-]+)\s*'s\s+Learning\s+Portrait/i);
+      if (nameAfterAvatar && nameAfterAvatar[1].trim()) {
+        els.studentName.value = nameAfterAvatar[1].trim();
+      } else if (nameFallback && nameFallback[1].trim()) {
+        els.studentName.value = nameFallback[1].replace(/^.*userAvatar/i, '').trim();
+      }
 
       // 2. Levels
       const initMatch = raw.match(/Initial Level:\s*([^\n\r]+)/i);
