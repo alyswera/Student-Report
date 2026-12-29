@@ -541,11 +541,14 @@
 
               <!-- Directional progress arrow from LS (right) to L9 (left) -->
               <div class="flex items-center gap-2 mb-2 px-1 text-[10px] font-extrabold text-slate-500" dir="rtl">
-                <span class="text-amber-600 whitespace-nowrap">البداية (LS)</span>
-                <div class="flex-1 h-1.5 rounded-full bg-gradient-to-l from-amber-300 via-emerald-400 via-sky-400 to-purple-500 relative">
-                  <span class="absolute -left-1 -top-[6px] text-purple-600 text-xs font-black leading-none">◄</span>
+                <span class="text-amber-600 whitespace-nowrap shrink-0">البداية (LS)</span>
+                <div class="flex-1 flex items-center min-w-0">
+                  <div class="flex-1 h-1.5 rounded-r-full bg-gradient-to-l from-amber-300 via-emerald-400 via-sky-400 to-purple-500"></div>
+                  <svg class="w-3.5 h-3.5 text-purple-600 shrink-0 -mr-1" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                    <path d="M9 1.5L2.5 6L9 10.5V1.5Z"/>
+                  </svg>
                 </div>
-                <span class="text-purple-700 whitespace-nowrap">الهدف: الطلاقة (L9 🎯)</span>
+                <span class="text-purple-700 whitespace-nowrap shrink-0">الهدف: الطلاقة (L9 🎯)</span>
               </div>
 
               <!-- 11 Levels ordered Right-to-Left: LS -> L9 -->
@@ -1279,10 +1282,23 @@
     ================================================================ */
     async function captureCardAsDataUrl() {
       await document.fonts.ready;
-      return await htmlToImage.toPng(els.reportCard, {
+      const card = els.reportCard;
+      const width = card.offsetWidth;
+      const height = card.offsetHeight;
+      return await htmlToImage.toPng(card, {
+        width,
+        height,
         pixelRatio: 2.5,
         cacheBust: true,
-        backgroundColor: '#f4f7fb'
+        backgroundColor: '#f4f7fb',
+        style: {
+          margin: '0',
+          marginLeft: '0',
+          marginRight: '0',
+          transform: 'none',
+          left: '0',
+          right: 'auto'
+        }
       });
     }
 
