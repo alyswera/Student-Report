@@ -309,8 +309,11 @@
                 </div>
                 <!-- Attendance / Classes -->
                 <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50 space-y-2">
-                  <label class="block text-xs font-extrabold text-emerald-800 dark:text-emerald-300">استهلاك الحصص</label>
-                  <input id="classesCount" type="number" min="0" max="100" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
+                  <label class="block text-xs font-extrabold text-emerald-800 dark:text-emerald-300">حضور الحصص للشهر</label>
+                  <div class="flex gap-2">
+                    <input id="classesCount" type="number" min="0" max="100" title="عدد الحصص" class="w-1/2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
+                    <input id="monthlyAvgClasses" type="number" min="1" max="60" value="12" placeholder="متوسط/شهر" title="متوسط الحضور الشهري (يحسب نقاط الشارت تلقائياً)" class="w-1/2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
+                  </div>
                   <input id="classesSubtitle" type="text" placeholder="تفاصيل الحضور" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-xs" />
                 </div>
               </div>
@@ -346,10 +349,10 @@
                 <!-- Number of session points on chart -->
                 <div class="flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-950 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
                   <div class="flex-1">
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">عدد نقاط الحصص في الشارت</label>
-                    <input id="chartPointsSlider" type="range" min="4" max="30" value="18" class="w-full accent-sky-600 mt-1 cursor-pointer" />
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">عدد نقاط الحصص في الشارت <span class="text-[10px] font-semibold text-sky-600 dark:text-sky-400">(تلقائي: المدة × المتوسط)</span></label>
+                    <input id="chartPointsSlider" type="range" min="4" max="60" value="24" class="w-full accent-sky-600 mt-1 cursor-pointer" />
                   </div>
-                  <input id="chartPointsCount" type="number" min="4" max="30" value="18" class="w-14 text-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-1.5 py-1 text-xs font-extrabold" />
+                  <input id="chartPointsCount" type="number" min="4" max="60" value="24" class="w-14 text-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-1.5 py-1 text-xs font-extrabold" />
                 </div>
 
                 <div>
@@ -416,9 +419,14 @@
                 الطالب: <span id="viewStudentName">Qoutshajan</span>
               </h2>
               <div class="inline-flex flex-wrap items-center justify-center gap-3 bg-white text-navy-900 px-5 py-1.5 rounded-full shadow-lg text-xs font-extrabold">
-                <span>المستوى الحالي: <span id="viewCurrentLevel" class="text-sky-700" dir="ltr">Level 1 - Unit 12</span></span>
+                <span>مستواه الحالي: <span id="viewCurrentLevel" class="text-sky-700" dir="ltr">Level 1 - Unit 12</span></span>
                 <span class="text-slate-300">|</span>
-                <span>المستوى الأولي: <span id="viewInitialLevel" class="text-slate-600" dir="ltr">Level 1</span></span>
+                <span>بدأ معنا من: <span id="viewInitialLevel" class="text-slate-600" dir="ltr">Level 1</span></span>
+              </div>
+              <div class="mt-2">
+                <span id="viewReportPeriod" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-sky-100/95 bg-white/10 backdrop-blur-sm border border-white/15 px-3.5 py-0.5 rounded-full">
+                  📅 فترة التقرير: أكتوبر – ديسمبر 2026
+                </span>
               </div>
             </div>
           </div>
@@ -432,7 +440,7 @@
               <!-- Card 1: Review Completion Rate -->
               <div class="metric-card p-3.5 border-t-4 border-t-teal-500 flex flex-col justify-between gap-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-extrabold text-navy-900">إتمام المراجعة</span>
+                  <span class="text-[11px] font-extrabold text-navy-900">المراجعة بعد الحصة</span>
                   <div class="w-8 h-8 shrink-0 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -442,15 +450,18 @@
                 <div class="text-3xl font-black text-teal-600 leading-none">
                   <span id="viewReviewRate">96</span><span class="text-lg">%</span>
                 </div>
+                <div class="w-full h-1.5 bg-teal-100 rounded-full overflow-hidden">
+                  <div id="barReviewRate" class="h-full bg-teal-500 rounded-full transition-all duration-300" style="width: 96%;"></div>
+                </div>
                 <div class="bg-teal-50 text-teal-800 border border-teal-100 rounded-lg px-2 py-1 text-[10px] font-bold leading-tight">
-                  <span id="viewReviewNote">التزام ممتاز بالمراجعة الدورية</span>
+                  <span id="viewReviewNote">التزام ممتاز بتثبيت المعلومة بعد كل حصة</span>
                 </div>
               </div>
 
               <!-- Card 2: Speaking Rate -->
               <div class="metric-card p-3.5 border-t-4 border-t-sky-600 flex flex-col justify-between gap-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-extrabold text-navy-900">معدل التحدث</span>
+                  <span class="text-[11px] font-extrabold text-navy-900">نسبة التحدث داخل الحصة</span>
                   <div class="w-8 h-8 shrink-0 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
@@ -463,6 +474,9 @@
                     يتفوق على <span id="viewExceedPercent">82</span>%
                   </span>
                 </div>
+                <div class="w-full h-1.5 bg-sky-100 rounded-full overflow-hidden">
+                  <div id="barSpeakingRate" class="h-full bg-sky-600 rounded-full transition-all duration-300" style="width: 44%;"></div>
+                </div>
                 <div id="viewSpeakingSubtitle" class="text-[10px] font-semibold text-slate-600 leading-tight">
                   يتحدث جملة مقابل كل 1.3 جملة من المعلم
                 </div>
@@ -471,7 +485,7 @@
               <!-- Card 3: Preview Completion Rate -->
               <div class="metric-card p-3.5 border-t-4 border-t-amber-500 flex flex-col justify-between gap-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-extrabold text-navy-900">إتمام التحضير</span>
+                  <span class="text-[11px] font-extrabold text-navy-900">التحضير قبل الحصة</span>
                   <div class="w-8 h-8 shrink-0 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
@@ -481,15 +495,18 @@
                 <div class="text-3xl font-black text-amber-600 leading-none">
                   <span id="viewPreviewRate">46</span><span class="text-lg">%</span>
                 </div>
+                <div class="w-full h-1.5 bg-amber-100 rounded-full overflow-hidden">
+                  <div id="barPreviewRate" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 46%;"></div>
+                </div>
                 <div class="bg-amber-50 text-amber-800 border border-amber-100 rounded-lg px-2 py-1 text-[10px] font-bold leading-tight">
-                  <span id="viewPreviewNote">تحضير متوسط - يحتاج للتعزيز</span>
+                  <span id="viewPreviewNote">مجهود جيد — وزيادته ترفع تركيز الطالب في الحصة</span>
                 </div>
               </div>
 
               <!-- Card 4: Consistency & Attendance -->
               <div class="metric-card p-3.5 border-t-4 border-t-emerald-500 flex flex-col justify-between gap-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-extrabold text-navy-900">الاستمرارية والحضور</span>
+                  <span id="viewClassesTitle" class="text-[11px] font-extrabold text-navy-900">حصص شهر ديسمبر</span>
                   <div class="w-8 h-8 shrink-0 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
@@ -501,10 +518,36 @@
                   <span class="text-[11px] font-bold text-slate-600">حصة</span>
                 </div>
                 <div class="bg-emerald-50 text-emerald-800 border border-emerald-100 rounded-lg px-2 py-1 text-[10px] font-bold leading-tight">
-                  <span id="viewClassesSubtitle">بمعدل 12 حصة شهرياً | آخر حصة منذ يوم</span>
+                  <span id="viewClassesSubtitle">متوسط 12 حصة شهرياً • آخر حصة منذ يوم</span>
                 </div>
               </div>
 
+            </div>
+
+            <!-- 2.5 Compact GEJ / CEFR Level Roadmap -->
+            <div class="metric-card px-4 py-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                  </span>
+                  <h3 class="text-xs font-extrabold text-navy-900">خريطة المستويات ومكان الطالب الحالي (GEJ / CEFR)</h3>
+                </div>
+                <span id="viewStageBadge" class="inline-flex items-center gap-1.5 bg-lime-100 text-lime-900 border border-lime-300 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold">
+                  A1 • تطوير التواصل
+                </span>
+              </div>
+
+              <!-- Levels Strip: LS to L9 -->
+              <div id="levelsStrip" dir="ltr" class="grid grid-cols-11 gap-1.5">
+                <!-- Populated by JS -->
+              </div>
+
+              <!-- Stage Description -->
+              <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-semibold text-slate-600 bg-slate-50 border border-slate-200/80 rounded-lg px-3 py-1.5">
+                <span id="viewStageGoal">تطوير التواصل (A1): يبني الطلاب مهارات التواصل الأساسية في المواقف اليومية.</span>
+                <span id="viewStageMeta" class="font-bold text-navy-900 shrink-0">العمر المقترح: 6-8 سنوات</span>
+              </div>
             </div>
 
             <!-- 3. Dual-Line Comparison Chart (Chart.js) -->
@@ -634,6 +677,7 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       exceedPercent: document.getElementById('exceedPercent'),
       speakingSubtitle: document.getElementById('speakingSubtitle'),
       classesCount: document.getElementById('classesCount'),
+      monthlyAvgClasses: document.getElementById('monthlyAvgClasses'),
       classesSubtitle: document.getElementById('classesSubtitle'),
       previewRate: document.getElementById('previewRate'),
       previewNote: document.getElementById('previewNote'),
@@ -647,15 +691,24 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       legendStudentName: document.getElementById('legendStudentName'),
       viewInitialLevel: document.getElementById('viewInitialLevel'),
       viewCurrentLevel: document.getElementById('viewCurrentLevel'),
+      viewReportPeriod: document.getElementById('viewReportPeriod'),
       viewReviewRate: document.getElementById('viewReviewRate'),
+      barReviewRate: document.getElementById('barReviewRate'),
       viewReviewNote: document.getElementById('viewReviewNote'),
       viewSpeakingRate: document.getElementById('viewSpeakingRate'),
+      barSpeakingRate: document.getElementById('barSpeakingRate'),
       viewExceedPercent: document.getElementById('viewExceedPercent'),
       viewSpeakingSubtitle: document.getElementById('viewSpeakingSubtitle'),
+      viewClassesTitle: document.getElementById('viewClassesTitle'),
       viewClassesCount: document.getElementById('viewClassesCount'),
       viewClassesSubtitle: document.getElementById('viewClassesSubtitle'),
       viewPreviewRate: document.getElementById('viewPreviewRate'),
+      barPreviewRate: document.getElementById('barPreviewRate'),
       viewPreviewNote: document.getElementById('viewPreviewNote'),
+      levelsStrip: document.getElementById('levelsStrip'),
+      viewStageBadge: document.getElementById('viewStageBadge'),
+      viewStageGoal: document.getElementById('viewStageGoal'),
+      viewStageMeta: document.getElementById('viewStageMeta'),
       viewGraphBadge: document.getElementById('viewGraphBadge'),
       viewStrengthsList: document.getElementById('viewStrengthsList'),
       viewNextStepsList: document.getElementById('viewNextStepsList')
@@ -685,6 +738,110 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
     /* ================================================================
        SMART DATE RANGE & REALISTIC CURVE GENERATOR
     ================================================================ */
+    const ARABIC_MONTHS = [
+      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+    ];
+
+    const GEJ_LEVELS = [
+      { id: 'LS', band: 'pre', bg: 'bg-amber-100', text: 'text-amber-900', border: 'border-amber-300', activeBg: 'bg-amber-500' },
+      { id: 'L0', band: 'pre', bg: 'bg-amber-100', text: 'text-amber-900', border: 'border-amber-300', activeBg: 'bg-amber-500' },
+      { id: 'L1', band: 'a1', bg: 'bg-lime-100', text: 'text-lime-900', border: 'border-lime-300', activeBg: 'bg-lime-600' },
+      { id: 'L2', band: 'a1', bg: 'bg-lime-100', text: 'text-lime-900', border: 'border-lime-300', activeBg: 'bg-lime-600' },
+      { id: 'L3', band: 'a1', bg: 'bg-lime-100', text: 'text-lime-900', border: 'border-lime-300', activeBg: 'bg-lime-600' },
+      { id: 'L4', band: 'a2', bg: 'bg-sky-100', text: 'text-sky-900', border: 'border-sky-300', activeBg: 'bg-sky-600' },
+      { id: 'L5', band: 'a2', bg: 'bg-sky-100', text: 'text-sky-900', border: 'border-sky-300', activeBg: 'bg-sky-600' },
+      { id: 'L6', band: 'a2', bg: 'bg-sky-100', text: 'text-sky-900', border: 'border-sky-300', activeBg: 'bg-sky-600' },
+      { id: 'L7', band: 'b1', bg: 'bg-fuchsia-100', text: 'text-fuchsia-900', border: 'border-fuchsia-300', activeBg: 'bg-fuchsia-600' },
+      { id: 'L8', band: 'b1', bg: 'bg-fuchsia-100', text: 'text-fuchsia-900', border: 'border-fuchsia-300', activeBg: 'bg-fuchsia-600' },
+      { id: 'L9', band: 'b1', bg: 'bg-fuchsia-100', text: 'text-fuchsia-900', border: 'border-fuchsia-300', activeBg: 'bg-fuchsia-600' }
+    ];
+
+    const STAGE_INFO = {
+      pre: {
+        badge: 'Pre-A1 • بناء الأساس',
+        badgeClass: 'bg-amber-100 text-amber-900 border-amber-300',
+        goal: 'بناء الأساس (Pre-A1): يتعلم الطالب من خلال الأغاني الجذابة والحركة والتفاعل البصري.',
+        meta: 'العمر المقترح: 3-5 سنوات • روضة الأطفال'
+      },
+      a1: {
+        badge: 'A1 • تطوير التواصل',
+        badgeClass: 'bg-lime-100 text-lime-900 border-lime-300',
+        goal: 'تطوير التواصل (A1): يبني الطالب مهارات التواصل الأساسية في المواقف اليومية.',
+        meta: 'العمر المقترح: 6-8 سنوات • الصف الأول / الثاني'
+      },
+      a2: {
+        badge: 'A2 • التعبير عن الذات',
+        badgeClass: 'bg-sky-100 text-sky-900 border-sky-300',
+        goal: 'التعبير عن أنفسهم (A2): يبدأ الطالب في استخدام الإنجليزية في المهام الحياتية والتعبير عن الذات.',
+        meta: 'العمر المقترح: 9-11 سنة • الصف الثاني / الثالث'
+      },
+      b1: {
+        badge: 'B1 • تحقيق الطلاقة',
+        badgeClass: 'bg-fuchsia-100 text-fuchsia-900 border-fuchsia-300',
+        goal: 'تحقيق الطلاقة (B1): يطور الطالب الطلاقة اللازمة للنجاح الأكاديمي والاجتماعي.',
+        meta: 'العمر المقترح: 12-14 سنة • الصف الرابع'
+      }
+    };
+
+    function detectLevelCode(levelStr) {
+      const s = (levelStr || '').toUpperCase();
+      if (/\bLS\b|LEVEL\s*S/i.test(s)) return 'LS';
+      const match = s.match(/(?:LEVEL|L)\s*(\d)/i);
+      if (match) {
+        const num = Math.min(9, Math.max(0, parseInt(match[1], 10)));
+        return `L${num}`;
+      }
+      return 'L1';
+    }
+
+    function renderLevelsRoadmap(currentLevelText) {
+      const activeCode = detectLevelCode(currentLevelText);
+      const activeLevelObj = GEJ_LEVELS.find(l => l.id === activeCode) || GEJ_LEVELS[2];
+      const stage = STAGE_INFO[activeLevelObj.band];
+
+      els.levelsStrip.innerHTML = '';
+      GEJ_LEVELS.forEach(lvl => {
+        const isActive = lvl.id === activeCode;
+        const cell = document.createElement('div');
+        cell.className = isActive
+          ? `rounded-lg py-1.5 text-center font-black text-xs text-white ${lvl.activeBg} shadow-md ring-2 ring-offset-1 ring-navy-900 scale-105 transition`
+          : `rounded-lg py-1.5 text-center font-extrabold text-[11px] border ${lvl.bg} ${lvl.text} ${lvl.border} opacity-85`;
+        cell.textContent = lvl.id;
+        els.levelsStrip.appendChild(cell);
+      });
+
+      els.viewStageBadge.className = `inline-flex items-center gap-1.5 border px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${stage.badgeClass}`;
+      els.viewStageBadge.textContent = stage.badge;
+      els.viewStageGoal.textContent = stage.goal;
+      els.viewStageMeta.textContent = stage.meta;
+    }
+
+    function updatePeriodLabels() {
+      const start = els.dateFrom.value ? new Date(els.dateFrom.value + 'T00:00:00') : new Date('2026-10-28T00:00:00');
+      const end = els.dateTo.value ? new Date(els.dateTo.value + 'T00:00:00') : new Date('2026-12-28T00:00:00');
+      const startMonth = ARABIC_MONTHS[start.getMonth()];
+      const endMonth = ARABIC_MONTHS[end.getMonth()];
+      const year = end.getFullYear();
+
+      els.viewReportPeriod.textContent = startMonth === endMonth
+        ? `📅 فترة التقرير: ${endMonth} ${year}`
+        : `📅 فترة التقرير: ${startMonth} – ${endMonth} ${year}`;
+      els.viewClassesTitle.textContent = `حصص شهر ${endMonth}`;
+    }
+
+    function recalcPointsFromDuration() {
+      const start = els.dateFrom.value ? new Date(els.dateFrom.value + 'T00:00:00') : new Date('2026-10-28T00:00:00');
+      const end = els.dateTo.value ? new Date(els.dateTo.value + 'T00:00:00') : new Date('2026-12-28T00:00:00');
+      const days = Math.max(1, Math.abs(end.getTime() - start.getTime()) / 86400000);
+      const months = Math.max(0.25, days / 30);
+      const monthlyAvg = parseInt(els.monthlyAvgClasses.value, 10) || 12;
+      const calculated = Math.min(60, Math.max(4, Math.round(months * monthlyAvg)));
+
+      els.chartPointsCount.value = calculated;
+      els.chartPointsSlider.value = calculated;
+    }
+
     function formatDateISO(date) {
       const y = date.getFullYear();
       const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -699,15 +856,15 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
     }
 
     function generateDatesAndCurves() {
-      const start = els.dateFrom.value ? new Date(els.dateFrom.value + 'T00:00:00') : new Date('2026-10-03T00:00:00');
+      const start = els.dateFrom.value ? new Date(els.dateFrom.value + 'T00:00:00') : new Date('2026-10-28T00:00:00');
       const end = els.dateTo.value ? new Date(els.dateTo.value + 'T00:00:00') : new Date('2026-12-28T00:00:00');
 
       const minTime = Math.min(start.getTime(), end.getTime());
       const maxTime = Math.max(start.getTime(), end.getTime());
       const span = Math.max(maxTime - minTime, 86400000);
 
-      let count = parseInt(els.chartPointsCount.value, 10) || 18;
-      count = Math.min(30, Math.max(4, count));
+      let count = parseInt(els.chartPointsCount.value, 10) || 24;
+      count = Math.min(60, Math.max(4, count));
 
       const labels = [];
       for (let i = 0; i < count; i++) {
@@ -733,6 +890,7 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       currentLabels = labels;
       currentStudentData = studentData;
       currentAvgData = avgData;
+      updatePeriodLabels();
       updateChart();
     }
 
@@ -853,21 +1011,29 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       els.viewInitialLevel.textContent = els.initialLevel.value.trim() || 'Level 1';
       els.viewCurrentLevel.textContent = els.currentLevel.value.trim() || 'Level 1';
 
-      els.viewReviewRate.textContent = els.reviewRate.value || 0;
+      const rv = Math.min(100, Math.max(0, parseInt(els.reviewRate.value, 10) || 0));
+      els.viewReviewRate.textContent = rv;
+      els.barReviewRate.style.width = `${rv}%`;
       els.viewReviewNote.textContent = els.reviewNote.value.trim();
 
-      els.viewSpeakingRate.textContent = els.speakingRate.value || 0;
+      const sp = Math.min(100, Math.max(0, parseInt(els.speakingRate.value, 10) || 0));
+      els.viewSpeakingRate.textContent = sp;
+      els.barSpeakingRate.style.width = `${sp}%`;
       els.viewExceedPercent.textContent = els.exceedPercent.value || 0;
       els.viewSpeakingSubtitle.textContent = els.speakingSubtitle.value.trim();
 
       els.viewClassesCount.textContent = els.classesCount.value || 0;
       els.viewClassesSubtitle.textContent = els.classesSubtitle.value.trim();
 
-      els.viewPreviewRate.textContent = els.previewRate.value || 0;
+      const pv = Math.min(100, Math.max(0, parseInt(els.previewRate.value, 10) || 0));
+      els.viewPreviewRate.textContent = pv;
+      els.barPreviewRate.style.width = `${pv}%`;
       els.viewPreviewNote.textContent = els.previewNote.value.trim();
 
       els.viewGraphBadge.textContent = els.graphBadgeText.value.trim();
 
+      renderLevelsRoadmap(els.currentLevel.value);
+      updatePeriodLabels();
       renderList(els.viewStrengthsList, els.strengthsInput.value, 'strength');
       renderList(els.viewNextStepsList, els.nextStepsInput.value, 'next');
 
@@ -925,10 +1091,10 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
         const rv = parseInt(reviewMatch[1], 10);
         els.reviewRate.value = rv;
         els.reviewNote.value = rv >= 80
-          ? 'التزام ممتاز بالمراجعة الدورية'
+          ? 'التزام ممتاز بتثبيت المعلومة بعد كل حصة'
           : rv >= 50
-            ? 'مراجعة جيدة - يمكن رفعها'
-            : 'تحتاج إلى متابعة بعد الحصة';
+            ? 'مراجعة جيدة — يمكن زيادتها لترسيخ الكلمات'
+            : 'تحتاج إلى متابعة بعد الحصة لتثبيت المعلومة';
       }
 
       // 8. Preview Completion Rate
@@ -937,31 +1103,30 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
         const pv = parseInt(previewMatch[1], 10);
         els.previewRate.value = pv;
         els.previewNote.value = pv >= 80
-          ? 'تحضير ممتاز قبل الحصص'
+          ? 'تحضير ممتاز يرفع تركيز الطالب في الحصة'
           : pv >= 40
-            ? 'تحضير متوسط - يحتاج للتعزيز'
-            : 'يحتاج لتفعيل التحضير قبل الحصة';
+            ? 'مجهود جيد — وزيادته ترفع تركيز الطالب في الحصة'
+            : 'تفعيل التحضير يرفع ثقة الطالب أثناء الحصة';
       }
 
-      // 9. Class consumption this month -> also updates chart points count!
+      // 9. Class consumption this month
       const consumeMatch = text.match(/class consumption for the current month is\s*(\d+)/i);
       if (consumeMatch) {
-        const count = parseInt(consumeMatch[1], 10);
-        els.classesCount.value = count;
-        const clamped = Math.min(30, Math.max(4, count));
-        els.chartPointsCount.value = clamped;
-        els.chartPointsSlider.value = clamped;
+        els.classesCount.value = parseInt(consumeMatch[1], 10);
       }
 
       // 10. Monthly average & last class days ago
       const avgMatch = text.match(/Monthly average of completed classes\s*(\d+)/i);
       const lastDayMatch = text.match(/last class was held\s*(\d+)\s*days?\s*ago/i);
+      if (avgMatch) {
+        els.monthlyAvgClasses.value = parseInt(avgMatch[1], 10);
+      }
       if (avgMatch || lastDayMatch) {
-        const avgStr = avgMatch ? `بمعدل ${avgMatch[1]} حصة شهرياً` : 'حضور منتظم';
+        const avgStr = avgMatch ? `متوسط ${avgMatch[1]} حصة شهرياً` : 'حضور منتظم';
         const lastStr = lastDayMatch
           ? (lastDayMatch[1] === '1' ? 'آخر حصة منذ يوم' : `آخر حصة منذ ${lastDayMatch[1]} أيام`)
           : '';
-        els.classesSubtitle.value = lastStr ? `${avgStr} | ${lastStr}` : avgStr;
+        els.classesSubtitle.value = lastStr ? `${avgStr} • ${lastStr}` : avgStr;
       }
 
       // 11. Strengths & Next Steps (NO mobile mention, NO internal notes, NO picture book)
@@ -996,6 +1161,7 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       }
       els.nextStepsInput.value = nextSteps.join('\n');
 
+      recalcPointsFromDuration();
       generateDatesAndCurves();
       syncPreview();
       showToast('تم تحليل البيانات وتحديث التقرير بنجاح!');
@@ -1092,21 +1258,21 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       els.initialLevel.value = 'Level 1';
       els.currentLevel.value = 'Level 1 - Unit 12';
       els.reviewRate.value = '96';
-      els.reviewNote.value = 'التزام ممتاز بالمراجعة الدورية';
+      els.reviewNote.value = 'التزام ممتاز بتثبيت المعلومة بعد كل حصة';
       els.speakingRate.value = '44';
       els.exceedPercent.value = '82';
       els.speakingSubtitle.value = 'يتحدث جملة مقابل كل 1.3 جملة من المعلم';
       els.classesCount.value = '18';
-      els.classesSubtitle.value = 'بمعدل 12 حصة شهرياً | آخر حصة منذ يوم';
+      els.monthlyAvgClasses.value = '12';
+      els.classesSubtitle.value = 'متوسط 12 حصة شهرياً • آخر حصة منذ يوم';
       els.previewRate.value = '46';
-      els.previewNote.value = 'تحضير متوسط - يحتاج للتعزيز';
+      els.previewNote.value = 'مجهود جيد — وزيادته ترفع تركيز الطالب في الحصة';
       els.graphBadgeText.value = 'أداء متميز: تفوق ملحوظ ومستمر في التفاعل الصوتي';
 
-      // Default Date Range: last ~2.5 months up to today (2026-12-28)
-      els.dateFrom.value = '2026-10-03';
+      // Default Date Range: last 2 months -> 2 * 12 = 24 chart points automatically!
+      els.dateFrom.value = '2026-10-28';
       els.dateTo.value = '2026-12-28';
-      els.chartPointsCount.value = '18';
-      els.chartPointsSlider.value = '18';
+      recalcPointsFromDuration();
 
       els.strengthsInput.value = [
         'طلاقة وثقة عالية في التفاعل والتحدث مع المعلمين بالإنجليزية',
@@ -1140,9 +1306,19 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
 
     liveInputs.forEach(input => input.addEventListener('input', syncPreview));
 
-    // Date range & points count sync
-    els.dateFrom.addEventListener('change', generateDatesAndCurves);
-    els.dateTo.addEventListener('change', generateDatesAndCurves);
+    // Monthly average & Date range automatically recalculate graph points
+    els.monthlyAvgClasses.addEventListener('input', () => {
+      recalcPointsFromDuration();
+      generateDatesAndCurves();
+    });
+    els.dateFrom.addEventListener('change', () => {
+      recalcPointsFromDuration();
+      generateDatesAndCurves();
+    });
+    els.dateTo.addEventListener('change', () => {
+      recalcPointsFromDuration();
+      generateDatesAndCurves();
+    });
 
     els.chartPointsSlider.addEventListener('input', () => {
       els.chartPointsCount.value = els.chartPointsSlider.value;
@@ -1161,8 +1337,9 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
         const start = new Date(end.getTime() - days * 86400000);
         els.dateFrom.value = formatDateISO(start);
         els.dateTo.value = formatDateISO(end);
+        recalcPointsFromDuration();
         generateDatesAndCurves();
-        showToast(`تم ضبط الفترة على ${btn.textContent.trim()}`);
+        showToast(`تم ضبط الفترة على ${btn.textContent.trim()} (${els.chartPointsCount.value} نقطة)`);
       });
     });
 
