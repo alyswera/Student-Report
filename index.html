@@ -533,14 +533,30 @@
                   </span>
                   <h3 class="text-xs font-extrabold text-navy-900">خريطة المستويات ومكان الطالب الحالي (GEJ / CEFR)</h3>
                 </div>
-                <span id="viewStageBadge" class="inline-flex items-center gap-1.5 bg-lime-100 text-lime-900 border border-lime-300 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold">
-                  A1 • تطوير التواصل
-                </span>
+                <div class="flex items-center gap-2">
+                  <span class="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold text-slate-500">
+                    مسار التقدم نحو الهدف (L9) ←
+                  </span>
+                  <span id="viewStageBadge" class="inline-flex items-center gap-1.5 bg-lime-100 text-lime-900 border border-lime-300 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold">
+                    A1 • تطوير التواصل
+                  </span>
+                </div>
               </div>
 
-              <!-- Levels Strip: LS to L9 -->
-              <div id="levelsStrip" dir="ltr" class="grid grid-cols-11 gap-1.5">
+              <!-- Levels Strip: LS (Right) to L9 (Left) -->
+              <div id="levelsStrip" dir="rtl" class="grid grid-cols-11 gap-1.5">
                 <!-- Populated by JS -->
+              </div>
+
+              <!-- Directional Progress Arrow Indicator -->
+              <div class="mt-2 flex items-center gap-2 text-[10px] font-extrabold text-slate-500">
+                <span class="shrink-0 text-amber-700">البداية (LS)</span>
+                <div class="relative flex-1 h-1.5 rounded-full bg-gradient-to-l from-amber-300 via-lime-400 via-sky-400 to-fuchsia-500 flex items-center">
+                  <svg class="w-3.5 h-3.5 text-fuchsia-600 absolute -left-1.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                </div>
+                <span class="shrink-0 text-fuchsia-700">الهدف: الطلاقة (L9) 🎯</span>
               </div>
 
               <!-- Stage Description -->
@@ -762,25 +778,29 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
         badge: 'Pre-A1 • بناء الأساس',
         badgeClass: 'bg-amber-100 text-amber-900 border-amber-300',
         goal: 'بناء الأساس (Pre-A1): يتعلم الطالب من خلال الأغاني الجذابة والحركة والتفاعل البصري.',
-        meta: 'العمر المقترح: 3-5 سنوات • روضة الأطفال'
+        meta: 'العمر المقترح: 3-5 سنوات',
+        strengthAchievement: 'يتقدم في مرحلة بناء الأساس (Pre-A1) بتفاعل بصري ومسموع ممتاز مع المفردات والأغاني'
       },
       a1: {
         badge: 'A1 • تطوير التواصل',
         badgeClass: 'bg-lime-100 text-lime-900 border-lime-300',
         goal: 'تطوير التواصل (A1): يبني الطالب مهارات التواصل الأساسية في المواقف اليومية.',
-        meta: 'العمر المقترح: 6-8 سنوات • الصف الأول / الثاني'
+        meta: 'العمر المقترح: 6-8 سنوات',
+        strengthAchievement: 'يمتلك في مرحلته الحالية (A1) قدرة متنامية على بناء مهارات التواصل الأساسية في المواقف اليومية'
       },
       a2: {
         badge: 'A2 • التعبير عن الذات',
         badgeClass: 'bg-sky-100 text-sky-900 border-sky-300',
         goal: 'التعبير عن أنفسهم (A2): يبدأ الطالب في استخدام الإنجليزية في المهام الحياتية والتعبير عن الذات.',
-        meta: 'العمر المقترح: 9-11 سنة • الصف الثاني / الثالث'
+        meta: 'العمر المقترح: 9-11 سنة',
+        strengthAchievement: 'يتمكن في مرحلته الحالية (A2) من استخدام اللغة الإنجليزية في المهام الحياتية والتعبير عن نفسه بثقة'
       },
       b1: {
         badge: 'B1 • تحقيق الطلاقة',
         badgeClass: 'bg-fuchsia-100 text-fuchsia-900 border-fuchsia-300',
         goal: 'تحقيق الطلاقة (B1): يطور الطالب الطلاقة اللازمة للنجاح الأكاديمي والاجتماعي.',
-        meta: 'العمر المقترح: 12-14 سنة • الصف الرابع'
+        meta: 'العمر المقترح: 12-14 سنة',
+        strengthAchievement: 'يطور في مرحلته المتقدمة (B1) الطلاقة اللغوية اللازمة للنجاح الأكاديمي والاجتماعي'
       }
     };
 
@@ -1131,7 +1151,14 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
 
       // 11. Strengths & Next Steps (NO mobile mention, NO internal notes, NO picture book)
       const sName = els.studentName.value || 'الطالب';
+      const activeCodeForStrength = detectLevelCode(els.currentLevel.value);
+      const activeLevelForStrength = GEJ_LEVELS.find(l => l.id === activeCodeForStrength) || GEJ_LEVELS[2];
+      const stageForStrength = STAGE_INFO[activeLevelForStrength.band];
+
       const strengths = [];
+      if (stageForStrength && stageForStrength.strengthAchievement) {
+        strengths.push(stageForStrength.strengthAchievement);
+      }
       if (parseInt(els.exceedPercent.value, 10) >= 60) {
         strengths.push('طلاقة وثقة عالية في التفاعل والتحدث مع المعلمين بالإنجليزية');
       }
@@ -1275,6 +1302,7 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       recalcPointsFromDuration();
 
       els.strengthsInput.value = [
+        STAGE_INFO.a1.strengthAchievement,
         'طلاقة وثقة عالية في التفاعل والتحدث مع المعلمين بالإنجليزية',
         'التزام استثنائي بالمراجعة بعد الحصص بنسبة إنجاز بلغت 96%',
         'معدل حضور منتظم ومستمر (تمت تغطية 18 حصة هذا الشهر)',
