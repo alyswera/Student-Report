@@ -266,15 +266,15 @@
               <div class="px-5 pb-4 pt-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div class="sm:col-span-2">
                   <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">اسم الطالب</label>
-                  <input id="studentName" type="text" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  <input id="studentName" type="text" placeholder="مثال: Qoutshajan" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">المستوى الأولي</label>
-                  <input id="initialLevel" type="text" dir="ltr" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">بدأ معنا من (المستوى الأولي)</label>
+                  <input id="initialLevel" type="text" dir="ltr" placeholder="Level 1" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">المستوى الحالي</label>
-                  <input id="currentLevel" type="text" dir="ltr" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">مستواه الحالي (Current Level)</label>
+                  <input id="currentLevel" type="text" dir="ltr" placeholder="Level 1 - Unit 12" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
                 </div>
               </div>
             </details>
@@ -288,30 +288,30 @@
               <div class="px-5 pb-4 pt-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <!-- Review -->
                 <div class="p-3 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/70 dark:border-teal-800/50 space-y-2">
-                  <label class="block text-xs font-extrabold text-teal-800 dark:text-teal-300">إتمام المراجعة (%)</label>
-                  <input id="reviewRate" type="number" min="0" max="100" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
+                  <label class="block text-xs font-extrabold text-teal-800 dark:text-teal-300">المراجعة بعد الحصة (%)</label>
+                  <input id="reviewRate" type="number" min="0" max="100" value="0" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
                   <input id="reviewNote" type="text" placeholder="ملاحظة قصيرة" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-xs" />
                 </div>
                 <!-- Speaking -->
                 <div class="p-3 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/50 space-y-2">
-                  <label class="block text-xs font-extrabold text-sky-800 dark:text-sky-300">معدل التحدث (%)</label>
+                  <label class="block text-xs font-extrabold text-sky-800 dark:text-sky-300">نسبة التحدث (%)</label>
                   <div class="flex gap-2">
-                    <input id="speakingRate" type="number" min="0" max="100" class="w-1/2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
-                    <input id="exceedPercent" type="number" min="0" max="100" placeholder="يتفوق على %" title="نسبة التفوق على الطلاب" class="w-1/2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
+                    <input id="speakingRate" type="number" min="0" max="100" value="0" class="w-1/2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
+                    <input id="exceedPercent" type="number" min="0" max="100" value="0" placeholder="يتفوق على %" title="نسبة التفوق على الطلاب" class="w-1/2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
                   </div>
                   <input id="speakingSubtitle" type="text" placeholder="وصف معدل التحدث" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-xs" />
                 </div>
                 <!-- Preview -->
                 <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50 space-y-2">
-                  <label class="block text-xs font-extrabold text-amber-800 dark:text-amber-300">إتمام التحضير (%)</label>
-                  <input id="previewRate" type="number" min="0" max="100" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
+                  <label class="block text-xs font-extrabold text-amber-800 dark:text-amber-300">التحضير قبل الحصة (%)</label>
+                  <input id="previewRate" type="number" min="0" max="100" value="0" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
                   <input id="previewNote" type="text" placeholder="ملاحظة قصيرة" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-xs" />
                 </div>
                 <!-- Attendance / Classes -->
                 <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50 space-y-2">
                   <label class="block text-xs font-extrabold text-emerald-800 dark:text-emerald-300">حضور الحصص للشهر</label>
                   <div class="flex gap-2">
-                    <input id="classesCount" type="number" min="0" max="100" title="عدد الحصص" class="w-1/2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
+                    <input id="classesCount" type="number" min="0" max="100" value="0" title="عدد الحصص" class="w-1/2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
                     <input id="monthlyAvgClasses" type="number" min="1" max="60" value="12" placeholder="متوسط/شهر" title="متوسط الحضور الشهري (يحسب نقاط الشارت تلقائياً)" class="w-1/2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
                   </div>
                   <input id="classesSubtitle" type="text" placeholder="تفاصيل الحضور" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-xs" />
@@ -357,7 +357,7 @@
 
                 <div>
                   <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">الشارة التعريفية أسفل الرسم</label>
-                  <input id="graphBadgeText" type="text" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-semibold" />
+                  <input id="graphBadgeText" type="text" placeholder="أداء متميز: تفوق ملحوظ ومستمر في التفاعل الصوتي" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-semibold" />
                 </div>
 
                 <button id="regenCurveBtn" type="button" class="w-full py-2 rounded-xl bg-sky-50 dark:bg-sky-950/40 hover:bg-sky-100 dark:hover:bg-sky-900/50 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60 text-xs font-bold transition cursor-pointer">
@@ -375,11 +375,11 @@
               <div class="px-5 pb-4 pt-1 space-y-3">
                 <div>
                   <label class="block text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-1">أبرز نقاط القوة (كل نقطة في سطر جديد)</label>
-                  <textarea id="strengthsInput" rows="4" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs leading-relaxed"></textarea>
+                  <textarea id="strengthsInput" rows="4" placeholder="تُضاف نقاط القوة تلقائياً عند تحليل البيانات أو تغيير المستوى..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs leading-relaxed"></textarea>
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-amber-700 dark:text-amber-400 mb-1">خطوات التطوير والمتابعة (كل نقطة في سطر جديد)</label>
-                  <textarea id="nextStepsInput" rows="3" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs leading-relaxed"></textarea>
+                  <textarea id="nextStepsInput" rows="3" placeholder="تُضاف خطوات التطوير تلقائياً عند تحليل البيانات..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs leading-relaxed"></textarea>
                 </div>
               </div>
             </details>
@@ -416,16 +416,16 @@
                 تقرير متابعة الأداء الدراسي والمهارات
               </p>
               <h2 class="text-3xl font-black tracking-tight text-white mb-3">
-                الطالب: <span id="viewStudentName">Qoutshajan</span>
+                الطالب: <span id="viewStudentName">---</span>
               </h2>
               <div class="inline-flex flex-wrap items-center justify-center gap-3 bg-white text-navy-900 px-5 py-1.5 rounded-full shadow-lg text-xs font-extrabold">
-                <span>مستواه الحالي: <span id="viewCurrentLevel" class="text-sky-700" dir="ltr">Level 1 - Unit 12</span></span>
+                <span>مستواه الحالي: <span id="viewCurrentLevel" class="text-sky-700" dir="ltr">---</span></span>
                 <span class="text-slate-300">|</span>
-                <span>بدأ معنا من: <span id="viewInitialLevel" class="text-slate-600" dir="ltr">Level 1</span></span>
+                <span>بدأ معنا من: <span id="viewInitialLevel" class="text-slate-600" dir="ltr">---</span></span>
               </div>
               <div class="mt-2">
                 <span id="viewReportPeriod" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-sky-100/95 bg-white/10 backdrop-blur-sm border border-white/15 px-3.5 py-0.5 rounded-full">
-                  📅 فترة التقرير: أكتوبر – ديسمبر 2026
+                  📅 فترة التقرير: ---
                 </span>
               </div>
             </div>
@@ -448,13 +448,13 @@
                   </div>
                 </div>
                 <div class="text-3xl font-black text-teal-600 leading-none">
-                  <span id="viewReviewRate">96</span><span class="text-lg">%</span>
+                  <span id="viewReviewRate">0</span><span class="text-lg">%</span>
                 </div>
                 <div class="w-full h-1.5 bg-teal-100 rounded-full overflow-hidden">
-                  <div id="barReviewRate" class="h-full bg-teal-500 rounded-full transition-all duration-300" style="width: 96%;"></div>
+                  <div id="barReviewRate" class="h-full bg-teal-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
                 </div>
-                <div class="bg-teal-50 text-teal-800 border border-teal-100 rounded-lg px-2 py-1 text-[10px] font-bold leading-tight">
-                  <span id="viewReviewNote">التزام ممتاز بتثبيت المعلومة بعد كل حصة</span>
+                <div class="bg-teal-50 text-teal-800 border border-teal-100 rounded-lg px-2 py-1 text-[10px] font-bold leading-tight min-h-[28px]">
+                  <span id="viewReviewNote">---</span>
                 </div>
               </div>
 
@@ -469,20 +469,20 @@
                   </div>
                 </div>
                 <div class="flex items-baseline gap-1.5 flex-wrap">
-                  <span class="text-3xl font-black text-navy-900 leading-none"><span id="viewSpeakingRate">44</span><span class="text-lg">%</span></span>
+                  <span class="text-3xl font-black text-navy-900 leading-none"><span id="viewSpeakingRate">0</span><span class="text-lg">%</span></span>
                   <span class="bg-sky-50 text-sky-700 border border-sky-200 rounded-full px-1.5 py-0.5 text-[9.5px] font-extrabold">
-                    يتفوق على <span id="viewExceedPercent">82</span>%
+                    يتفوق على <span id="viewExceedPercent">0</span>%
                   </span>
                 </div>
                 <div class="w-full h-1.5 bg-sky-100 rounded-full overflow-hidden">
-                  <div id="barSpeakingRate" class="h-full bg-sky-600 rounded-full transition-all duration-300" style="width: 44%;"></div>
+                  <div id="barSpeakingRate" class="h-full bg-sky-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
                 </div>
-                <div id="viewSpeakingSubtitle" class="text-[10px] font-semibold text-slate-600 leading-tight">
-                  يتحدث جملة مقابل كل 1.3 جملة من المعلم
+                <div class="bg-sky-50 text-sky-800 border border-sky-100 rounded-lg px-2 py-1 text-[10px] font-bold leading-tight min-h-[28px]">
+                  <span id="viewSpeakingSubtitle">---</span>
                 </div>
               </div>
 
-              <!-- Card 3: Preview Completion Rate -->
+              <!-- Card 3: Preview Completion -->
               <div class="metric-card p-3.5 border-t-4 border-t-amber-500 flex flex-col justify-between gap-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-[11px] font-extrabold text-navy-900">التحضير قبل الحصة</span>
@@ -493,20 +493,20 @@
                   </div>
                 </div>
                 <div class="text-3xl font-black text-amber-600 leading-none">
-                  <span id="viewPreviewRate">46</span><span class="text-lg">%</span>
+                  <span id="viewPreviewRate">0</span><span class="text-lg">%</span>
                 </div>
                 <div class="w-full h-1.5 bg-amber-100 rounded-full overflow-hidden">
-                  <div id="barPreviewRate" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 46%;"></div>
+                  <div id="barPreviewRate" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
                 </div>
-                <div class="bg-amber-50 text-amber-800 border border-amber-100 rounded-lg px-2 py-1 text-[10px] font-bold leading-tight">
-                  <span id="viewPreviewNote">مجهود جيد — وزيادته ترفع تركيز الطالب في الحصة</span>
+                <div class="bg-amber-50 text-amber-800 border border-amber-100 rounded-lg px-2 py-1 text-[10px] font-bold leading-tight min-h-[28px]">
+                  <span id="viewPreviewNote">---</span>
                 </div>
               </div>
 
-              <!-- Card 4: Consistency & Attendance -->
+              <!-- Card 4: Monthly Classes / Attendance -->
               <div class="metric-card p-3.5 border-t-4 border-t-emerald-500 flex flex-col justify-between gap-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span id="viewClassesTitle" class="text-[11px] font-extrabold text-navy-900">حصص شهر ديسمبر</span>
+                  <span id="viewClassesTitle" class="text-[11px] font-extrabold text-navy-900">حضور الحصص للشهر</span>
                   <div class="w-8 h-8 shrink-0 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
@@ -514,155 +514,173 @@
                   </div>
                 </div>
                 <div class="flex items-baseline gap-1">
-                  <span id="viewClassesCount" class="text-3xl font-black text-navy-900 leading-none">18</span>
-                  <span class="text-[11px] font-bold text-slate-600">حصة</span>
+                  <span id="viewClassesCount" class="text-3xl font-black text-emerald-600 leading-none">0</span>
+                  <span class="text-xs font-extrabold text-slate-600">حصة</span>
                 </div>
-                <div class="bg-emerald-50 text-emerald-800 border border-emerald-100 rounded-lg px-2 py-1 text-[10px] font-bold leading-tight">
-                  <span id="viewClassesSubtitle">متوسط 12 حصة شهرياً • آخر حصة منذ يوم</span>
+                <div class="w-full h-1.5 bg-emerald-100 rounded-full overflow-hidden">
+                  <div id="barClassesRate" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                </div>
+                <div class="bg-emerald-50 text-emerald-800 border border-emerald-100 rounded-lg px-2 py-1 text-[10px] font-bold leading-tight min-h-[28px]">
+                  <span id="viewClassesSubtitle">---</span>
                 </div>
               </div>
 
             </div>
 
-            <!-- 2.5 Compact GEJ / CEFR Level Roadmap -->
-            <div class="metric-card px-4 py-3">
+            <!-- 3. GEJ Levels Roadmap (RTL: LS on the right -> L9 on the left) -->
+            <div class="metric-card p-3.5">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <div class="flex items-center gap-2">
-                  <span class="w-6 h-6 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                  </span>
-                  <h3 class="text-xs font-extrabold text-navy-900">خريطة المستويات ومكان الطالب الحالي (GEJ / CEFR)</h3>
+                  <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                  <h3 class="text-xs font-extrabold text-navy-900">خريطة المستويات (GEJ / CEFR) — موقع الطالب الحالي</h3>
                 </div>
-                <div class="flex items-center gap-2">
-                  <span class="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold text-slate-500">
-                    مسار التقدم نحو الهدف (L9) ←
-                  </span>
-                  <span id="viewStageBadge" class="inline-flex items-center gap-1.5 bg-lime-100 text-lime-900 border border-lime-300 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold">
-                    A1 • تطوير التواصل
-                  </span>
-                </div>
+                <span id="viewStageBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  مرحلة تطوير التواصل • A1
+                </span>
               </div>
 
-              <!-- Levels Strip: LS (Right) to L9 (Left) -->
-              <div id="levelsStrip" dir="rtl" class="grid grid-cols-11 gap-1.5">
-                <!-- Populated by JS -->
-              </div>
-
-              <!-- Directional Progress Arrow Indicator -->
-              <div class="mt-2 flex items-center gap-2 text-[10px] font-extrabold text-slate-500">
-                <span class="shrink-0 text-amber-700">البداية (LS)</span>
-                <div class="relative flex-1 h-1.5 rounded-full bg-gradient-to-l from-amber-300 via-lime-400 via-sky-400 to-fuchsia-500 flex items-center">
-                  <svg class="w-3.5 h-3.5 text-fuchsia-600 absolute -left-1.5" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                  </svg>
+              <!-- Directional progress arrow from LS (right) to L9 (left) -->
+              <div class="flex items-center gap-2 mb-2 px-1 text-[10px] font-extrabold text-slate-500" dir="rtl">
+                <span class="text-amber-600 whitespace-nowrap">البداية (LS)</span>
+                <div class="flex-1 h-1.5 rounded-full bg-gradient-to-l from-amber-300 via-emerald-400 via-sky-400 to-purple-500 relative">
+                  <span class="absolute -left-1 -top-[6px] text-purple-600 text-xs font-black leading-none">◄</span>
                 </div>
-                <span class="shrink-0 text-fuchsia-700">الهدف: الطلاقة (L9) 🎯</span>
+                <span class="text-purple-700 whitespace-nowrap">الهدف: الطلاقة (L9 🎯)</span>
               </div>
 
-              <!-- Stage Description -->
-              <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-semibold text-slate-600 bg-slate-50 border border-slate-200/80 rounded-lg px-3 py-1.5">
-                <span id="viewStageGoal">تطوير التواصل (A1): يبني الطلاب مهارات التواصل الأساسية في المواقف اليومية.</span>
-                <span id="viewStageMeta" class="font-bold text-navy-900 shrink-0">العمر المقترح: 6-8 سنوات</span>
+              <!-- 11 Levels ordered Right-to-Left: LS -> L9 -->
+              <div id="levelsTrack" class="grid grid-cols-11 gap-1" dir="rtl"></div>
+
+              <!-- Selected Stage Info (Suggested Age ONLY, no grade) -->
+              <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2 text-[10.5px]">
+                <span id="viewStageDesc" class="font-bold text-slate-700">اختر أو الصق بيانات الطالب لعرض تفاصيل المرحلة الحالية</span>
+                <span id="viewStageMeta" class="font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg whitespace-nowrap">العمر المقترح: ---</span>
               </div>
             </div>
 
-            <!-- 3. Dual-Line Comparison Chart (Chart.js) -->
-            <div class="metric-card p-4 relative">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <!-- 4. Comparison Line Graph Card -->
+            <div class="metric-card p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <h3 class="text-sm font-extrabold text-navy-900">
                   منحنى معدل التحدث والمشاركة مقارنة بمتوسط الطلاب
                 </h3>
                 <div class="flex items-center gap-4 text-[11px] font-bold">
                   <span class="inline-flex items-center gap-1.5 text-slate-700">
-                    <span class="w-3 h-1 rounded-full bg-[#3b82f6] inline-block"></span>
-                    الطالب (<span id="legendStudentName">Qoutshajan</span>)
+                    <span class="w-4 h-1 rounded-full bg-[#3b82f6] inline-block"></span>
+                    الطالب (<span id="legendStudentName">الطالب</span>)
                   </span>
                   <span class="inline-flex items-center gap-1.5 text-slate-700">
-                    <span class="w-3 h-1 rounded-full bg-[#ec4899] inline-block"></span>
+                    <span class="w-4 h-1 rounded-full bg-[#ec4899] inline-block"></span>
                     متوسط طلاب نفس المستوى
                   </span>
                 </div>
               </div>
-
-              <div class="relative w-full h-[225px]" id="chartWrapper">
+              <div class="relative w-full h-[200px]">
                 <canvas id="comparisonChart"></canvas>
               </div>
-
-              <!-- Subtle Highlight Badge below chart -->
-              <div class="mt-2.5 flex justify-center">
-                <div class="inline-flex items-center gap-1.5 bg-sky-50 border border-sky-200 text-sky-900 px-3.5 py-1 rounded-full text-[11px] font-extrabold">
-                  <span>✨</span>
-                  <span id="viewGraphBadge">أداء متميز: تفوق ملحوظ ومستمر في التفاعل الصوتي</span>
-                </div>
+              <div class="flex justify-center mt-2">
+                <span id="viewGraphBadge" class="inline-flex items-center gap-1.5 bg-sky-50 text-sky-800 border border-sky-200 px-3.5 py-1 rounded-full text-[11px] font-extrabold">
+                  ✨ ---
+                </span>
               </div>
             </div>
 
-            <!-- 4. Side-by-Side Strengths & Next Steps (Saves huge vertical height!) -->
-            <div class="grid grid-cols-2 gap-4">
-
-              <!-- Strengths Card -->
+            <!-- 5. Strengths & Next Steps side by side -->
+            <div class="grid grid-cols-2 gap-3">
+              <!-- Strengths -->
               <div class="metric-card p-4 border-r-4 border-r-emerald-500">
-                <h3 class="text-sm font-extrabold text-navy-900 mb-2.5 flex items-center gap-2">
-                  <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                  </span>
-                  أبرز نقاط القوة
-                </h3>
-                <ul id="viewStrengthsList" class="space-y-1.5 text-xs font-semibold text-slate-700">
-                  <!-- Populated by JS -->
-                </ul>
+                <div class="flex items-center gap-2 mb-2.5">
+                  <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-black">✓</span>
+                  <h3 class="text-sm font-extrabold text-navy-900">أبرز نقاط القوة</h3>
+                </div>
+                <ul id="viewStrengthsList" class="space-y-1.5 text-[11.5px] font-semibold text-slate-700 leading-snug"></ul>
               </div>
 
-              <!-- Next Steps Card -->
+              <!-- Next Steps -->
               <div class="metric-card p-4 border-r-4 border-r-amber-500">
-                <h3 class="text-sm font-extrabold text-navy-900 mb-2.5 flex items-center gap-2">
-                  <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-                  </span>
-                  خطوات التطوير والمتابعة
-                </h3>
-                <ul id="viewNextStepsList" class="space-y-1.5 text-xs font-semibold text-slate-700">
-                  <!-- Populated by JS -->
-                </ul>
+                <div class="flex items-center gap-2 mb-2.5">
+                  <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-black">🎯</span>
+                  <h3 class="text-sm font-extrabold text-navy-900">خطوات التطوير والمتابعة</h3>
+                </div>
+                <ul id="viewNextStepsList" class="space-y-1.5 text-[11.5px] font-semibold text-slate-700 leading-snug"></ul>
               </div>
-
             </div>
 
-            <!-- 5. Compact Footer -->
-            <div class="text-center pt-0.5">
-              <p class="text-xs font-extrabold text-amber-700">
-                مستمرون معكم خطوة بخطوة لدعم تميز <span id="viewFooterName">Qoutshajan</span>
+            <!-- Footer -->
+            <div class="text-center pt-1">
+              <p class="text-[11px] font-extrabold text-amber-700/90">
+                مستمرون معكم خطوة بخطوة لدعم تميز <span id="viewFooterName">---</span> 🌟
               </p>
             </div>
 
           </div>
         </div>
       </section>
-
     </div>
   </main>
 
   <script>
     /* ================================================================
-       PRE-LOADED SAMPLE DATA (Qoutshajan)
+       DATA & CONSTANTS: GEJ LEVELS & STAGE INFO
+       Ordered Right-to-Left (LS -> L9)
     ================================================================ */
-    const SAMPLE_RAW_TEXT = `Home page/User Portrait
-User Portrait
-Cautiously follow up with the userNo referral behavior
-Qoutshajan's Learning Portrait
-Initial Level: Level 1
-Current Level: Level 1 Unit 12
-Learning Effects: Learning effectsOutstandingThe learning effect has been stable in the past one month.
-Learning Habit: The last class was held 1 days ago.The class consumption for the current month is 18, already scheduled 15 classes.
-Monthly Speaking Rate  44%
-If the foreign teacher speaks 1.3 sentences, the child can speak 1 sentence. Output exceeds 82% of students.
-Monthly Review Accuracy Rate  0%
-Exceed 1% of students.
-Preview Completion Rate 46%
-Review Completion Rate 96%
-Unit Diagnostic Completion Rate 0%
-Monthly average of completed classes 12Ders
-Teacher Preference: The teacher is not fixed. Prefer female teachers`;
+    const GEJ_LEVELS = [
+      { id: 'LS', label: 'LS', band: 'preA1' },
+      { id: 'L0', label: 'L0', band: 'preA1' },
+      { id: 'L1', label: 'L1', band: 'a1' },
+      { id: 'L2', label: 'L2', band: 'a1' },
+      { id: 'L3', label: 'L3', band: 'a1' },
+      { id: 'L4', label: 'L4', band: 'a2' },
+      { id: 'L5', label: 'L5', band: 'a2' },
+      { id: 'L6', label: 'L6', band: 'a2' },
+      { id: 'L7', label: 'L7', band: 'b1' },
+      { id: 'L8', label: 'L8', band: 'b1' },
+      { id: 'L9', label: 'L9', band: 'b1' }
+    ];
+
+    const STAGE_INFO = {
+      preA1: {
+        title: 'مرحلة بناء الأساس • Pre-A1',
+        age: 'العمر المقترح: 3-5 سنوات',
+        desc: 'بناء الأساس: يتعلم الطالب من خلال الأغاني الجذابة والحركة والتفاعل البصري.',
+        strengthAchievement: 'يتقن أساسيات التفاعل الصوتي والأغاني التعليمية ويميز الكلمات الأولى بثقة (Pre-A1)',
+        badgeCls: 'bg-amber-50 text-amber-700 border-amber-200',
+        tileCls: 'bg-amber-50 text-amber-800 border-amber-200',
+        activeCls: 'bg-amber-500 text-white border-amber-600 ring-2 ring-amber-300 shadow-md scale-105'
+      },
+      a1: {
+        title: 'مرحلة تطوير التواصل • A1',
+        age: 'العمر المقترح: 6-8 سنوات',
+        desc: 'تطوير التواصل: يبني الطالب مهارات التواصل الأساسية والتعبير في المواقف اليومية.',
+        strengthAchievement: 'يبني مهارات التواصل الأساسية ويستخدم الإنجليزية في المواقف اليومية البسيطة بثقة (A1)',
+        badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        tileCls: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        activeCls: 'bg-emerald-600 text-white border-emerald-700 ring-2 ring-emerald-300 shadow-md scale-105'
+      },
+      a2: {
+        title: 'مرحلة التعبير عن الذات • A2',
+        age: 'العمر المقترح: 9-11 سنة',
+        desc: 'التعبير عن الذات: يبدأ المتعلم في استخدام الإنجليزية في المهام الحياتية الواقعية.',
+        strengthAchievement: 'يعبّر عن نفسه وأفكاره بوضوح ويستخدم الإنجليزية في مواقف حياتية واقعية (A2)',
+        badgeCls: 'bg-sky-50 text-sky-700 border-sky-200',
+        tileCls: 'bg-sky-50 text-sky-800 border-sky-200',
+        activeCls: 'bg-sky-600 text-white border-sky-700 ring-2 ring-sky-300 shadow-md scale-105'
+      },
+      b1: {
+        title: 'مرحلة تحقيق الطلاقة • B1',
+        age: 'العمر المقترح: 12-14 سنة',
+        desc: 'تحقيق الطلاقة: يطور الطالب الطلاقة اللازمة للنجاح الأكاديمي والاجتماعي.',
+        strengthAchievement: 'يظهر طلاقة متقدمة وقدرة على النقاش والتفكير باللغة الإنجليزية بثقة (B1)',
+        badgeCls: 'bg-purple-50 text-purple-700 border-purple-200',
+        tileCls: 'bg-purple-50 text-purple-800 border-purple-200',
+        activeCls: 'bg-purple-600 text-white border-purple-700 ring-2 ring-purple-300 shadow-md scale-105'
+      }
+    };
+
+    const ARABIC_MONTHS = [
+      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+    ];
 
     /* ================================================================
        DOM REFERENCES
@@ -670,20 +688,17 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
     const els = {
       rawPasteInput: document.getElementById('rawPasteInput'),
       parseBtn: document.getElementById('parseBtn'),
-      clearPasteBtn: document.getElementById('clearPasteBtn'),
       loadSampleBtn: document.getElementById('loadSampleBtn'),
-      downloadBtn: document.getElementById('downloadBtn'),
-      copyImgBtn: document.getElementById('copyImgBtn'),
+      clearPasteBtn: document.getElementById('clearPasteBtn'),
       themeToggle: document.getElementById('themeToggle'),
-      regenCurveBtn: document.getElementById('regenCurveBtn'),
+      copyImgBtn: document.getElementById('copyImgBtn'),
+      downloadBtn: document.getElementById('downloadBtn'),
+      reportCard: document.getElementById('reportCard'),
+      toast: document.getElementById('toast'),
+      toastIcon: document.getElementById('toastIcon'),
+      toastMsg: document.getElementById('toastMsg'),
 
-      // Date Range Picker Controls
-      dateFrom: document.getElementById('dateFrom'),
-      dateTo: document.getElementById('dateTo'),
-      chartPointsSlider: document.getElementById('chartPointsSlider'),
-      chartPointsCount: document.getElementById('chartPointsCount'),
-
-      // Form inputs
+      // Editor inputs
       studentName: document.getElementById('studentName'),
       initialLevel: document.getElementById('initialLevel'),
       currentLevel: document.getElementById('currentLevel'),
@@ -692,12 +707,17 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       speakingRate: document.getElementById('speakingRate'),
       exceedPercent: document.getElementById('exceedPercent'),
       speakingSubtitle: document.getElementById('speakingSubtitle'),
+      previewRate: document.getElementById('previewRate'),
+      previewNote: document.getElementById('previewNote'),
       classesCount: document.getElementById('classesCount'),
       monthlyAvgClasses: document.getElementById('monthlyAvgClasses'),
       classesSubtitle: document.getElementById('classesSubtitle'),
-      previewRate: document.getElementById('previewRate'),
-      previewNote: document.getElementById('previewNote'),
+      dateFrom: document.getElementById('dateFrom'),
+      dateTo: document.getElementById('dateTo'),
+      chartPointsSlider: document.getElementById('chartPointsSlider'),
+      chartPointsCount: document.getElementById('chartPointsCount'),
       graphBadgeText: document.getElementById('graphBadgeText'),
+      regenCurveBtn: document.getElementById('regenCurveBtn'),
       strengthsInput: document.getElementById('strengthsInput'),
       nextStepsInput: document.getElementById('nextStepsInput'),
 
@@ -712,18 +732,19 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       barReviewRate: document.getElementById('barReviewRate'),
       viewReviewNote: document.getElementById('viewReviewNote'),
       viewSpeakingRate: document.getElementById('viewSpeakingRate'),
-      barSpeakingRate: document.getElementById('barSpeakingRate'),
       viewExceedPercent: document.getElementById('viewExceedPercent'),
+      barSpeakingRate: document.getElementById('barSpeakingRate'),
       viewSpeakingSubtitle: document.getElementById('viewSpeakingSubtitle'),
-      viewClassesTitle: document.getElementById('viewClassesTitle'),
-      viewClassesCount: document.getElementById('viewClassesCount'),
-      viewClassesSubtitle: document.getElementById('viewClassesSubtitle'),
       viewPreviewRate: document.getElementById('viewPreviewRate'),
       barPreviewRate: document.getElementById('barPreviewRate'),
       viewPreviewNote: document.getElementById('viewPreviewNote'),
-      levelsStrip: document.getElementById('levelsStrip'),
+      viewClassesTitle: document.getElementById('viewClassesTitle'),
+      viewClassesCount: document.getElementById('viewClassesCount'),
+      barClassesRate: document.getElementById('barClassesRate'),
+      viewClassesSubtitle: document.getElementById('viewClassesSubtitle'),
+      levelsTrack: document.getElementById('levelsTrack'),
       viewStageBadge: document.getElementById('viewStageBadge'),
-      viewStageGoal: document.getElementById('viewStageGoal'),
+      viewStageDesc: document.getElementById('viewStageDesc'),
       viewStageMeta: document.getElementById('viewStageMeta'),
       viewGraphBadge: document.getElementById('viewGraphBadge'),
       viewStrengthsList: document.getElementById('viewStrengthsList'),
@@ -734,200 +755,191 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
     let currentLabels = [];
     let currentStudentData = [];
     let currentAvgData = [];
+    let lastStageAchievement = '';
 
     /* ================================================================
        TOAST HELPER
     ================================================================ */
+    let toastTimer = null;
     function showToast(msg, icon = '✅') {
-      const toast = document.getElementById('toast');
-      document.getElementById('toastMsg').textContent = msg;
-      document.getElementById('toastIcon').textContent = icon;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 3200);
+      els.toastIcon.textContent = icon;
+      els.toastMsg.textContent = msg;
+      els.toast.classList.remove('hidden');
+      els.toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        els.toast.classList.add('hidden');
+        els.toast.classList.remove('flex');
+      }, 2800);
     }
 
     /* ================================================================
-       SMART DATE RANGE & REALISTIC CURVE GENERATOR
+       LEVEL DETECTION & ROADMAP RENDERING
     ================================================================ */
-    const ARABIC_MONTHS = [
-      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
-      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
-    ];
-
-    const GEJ_LEVELS = [
-      { id: 'LS', band: 'pre', bg: 'bg-amber-100', text: 'text-amber-900', border: 'border-amber-300', activeBg: 'bg-amber-500' },
-      { id: 'L0', band: 'pre', bg: 'bg-amber-100', text: 'text-amber-900', border: 'border-amber-300', activeBg: 'bg-amber-500' },
-      { id: 'L1', band: 'a1', bg: 'bg-lime-100', text: 'text-lime-900', border: 'border-lime-300', activeBg: 'bg-lime-600' },
-      { id: 'L2', band: 'a1', bg: 'bg-lime-100', text: 'text-lime-900', border: 'border-lime-300', activeBg: 'bg-lime-600' },
-      { id: 'L3', band: 'a1', bg: 'bg-lime-100', text: 'text-lime-900', border: 'border-lime-300', activeBg: 'bg-lime-600' },
-      { id: 'L4', band: 'a2', bg: 'bg-sky-100', text: 'text-sky-900', border: 'border-sky-300', activeBg: 'bg-sky-600' },
-      { id: 'L5', band: 'a2', bg: 'bg-sky-100', text: 'text-sky-900', border: 'border-sky-300', activeBg: 'bg-sky-600' },
-      { id: 'L6', band: 'a2', bg: 'bg-sky-100', text: 'text-sky-900', border: 'border-sky-300', activeBg: 'bg-sky-600' },
-      { id: 'L7', band: 'b1', bg: 'bg-fuchsia-100', text: 'text-fuchsia-900', border: 'border-fuchsia-300', activeBg: 'bg-fuchsia-600' },
-      { id: 'L8', band: 'b1', bg: 'bg-fuchsia-100', text: 'text-fuchsia-900', border: 'border-fuchsia-300', activeBg: 'bg-fuchsia-600' },
-      { id: 'L9', band: 'b1', bg: 'bg-fuchsia-100', text: 'text-fuchsia-900', border: 'border-fuchsia-300', activeBg: 'bg-fuchsia-600' }
-    ];
-
-    const STAGE_INFO = {
-      pre: {
-        badge: 'Pre-A1 • بناء الأساس',
-        badgeClass: 'bg-amber-100 text-amber-900 border-amber-300',
-        goal: 'بناء الأساس (Pre-A1): يتعلم الطالب من خلال الأغاني الجذابة والحركة والتفاعل البصري.',
-        meta: 'العمر المقترح: 3-5 سنوات',
-        strengthAchievement: 'يتقدم في مرحلة بناء الأساس (Pre-A1) بتفاعل بصري ومسموع ممتاز مع المفردات والأغاني'
-      },
-      a1: {
-        badge: 'A1 • تطوير التواصل',
-        badgeClass: 'bg-lime-100 text-lime-900 border-lime-300',
-        goal: 'تطوير التواصل (A1): يبني الطالب مهارات التواصل الأساسية في المواقف اليومية.',
-        meta: 'العمر المقترح: 6-8 سنوات',
-        strengthAchievement: 'يمتلك في مرحلته الحالية (A1) قدرة متنامية على بناء مهارات التواصل الأساسية في المواقف اليومية'
-      },
-      a2: {
-        badge: 'A2 • التعبير عن الذات',
-        badgeClass: 'bg-sky-100 text-sky-900 border-sky-300',
-        goal: 'التعبير عن أنفسهم (A2): يبدأ الطالب في استخدام الإنجليزية في المهام الحياتية والتعبير عن الذات.',
-        meta: 'العمر المقترح: 9-11 سنة',
-        strengthAchievement: 'يتمكن في مرحلته الحالية (A2) من استخدام اللغة الإنجليزية في المهام الحياتية والتعبير عن نفسه بثقة'
-      },
-      b1: {
-        badge: 'B1 • تحقيق الطلاقة',
-        badgeClass: 'bg-fuchsia-100 text-fuchsia-900 border-fuchsia-300',
-        goal: 'تحقيق الطلاقة (B1): يطور الطالب الطلاقة اللازمة للنجاح الأكاديمي والاجتماعي.',
-        meta: 'العمر المقترح: 12-14 سنة',
-        strengthAchievement: 'يطور في مرحلته المتقدمة (B1) الطلاقة اللغوية اللازمة للنجاح الأكاديمي والاجتماعي'
-      }
-    };
-
-    function detectLevelCode(levelStr) {
-      const s = (levelStr || '').toUpperCase();
-      if (/\bLS\b|LEVEL\s*S/i.test(s)) return 'LS';
-      const match = s.match(/(?:LEVEL|L)\s*(\d)/i);
+    function detectLevelCode(levelText) {
+      if (!levelText) return '';
+      const t = levelText.toUpperCase();
+      if (/\bLS\b/.test(t) || /LEVEL\s*S\b/.test(t)) return 'LS';
+      const match = t.match(/(?:LEVEL|L)\s*(\d)/);
       if (match) {
-        const num = Math.min(9, Math.max(0, parseInt(match[1], 10)));
-        return `L${num}`;
+        const code = 'L' + match[1];
+        if (GEJ_LEVELS.some(l => l.id === code)) return code;
       }
-      return 'L1';
+      return '';
     }
 
-    function renderLevelsRoadmap(currentLevelText) {
-      const activeCode = detectLevelCode(currentLevelText);
-      const activeLevelObj = GEJ_LEVELS.find(l => l.id === activeCode) || GEJ_LEVELS[2];
+    function renderLevelsRoadmap(levelText) {
+      const activeCode = detectLevelCode(levelText);
+      const activeLevelObj = GEJ_LEVELS.find(l => l.id === activeCode) || null;
+      const stage = activeLevelObj ? STAGE_INFO[activeLevelObj.band] : null;
+
+      els.levelsTrack.innerHTML = GEJ_LEVELS.map(lvl => {
+        const st = STAGE_INFO[lvl.band];
+        const isActive = activeLevelObj && lvl.id === activeLevelObj.id;
+        return `
+          <div class="rounded-lg border text-center py-1.5 px-0.5 text-[10px] font-black transition-all ${isActive ? st.activeCls : st.tileCls + ' opacity-80'}">
+            ${lvl.label}
+          </div>
+        `;
+      }).join('');
+
+      if (stage) {
+        els.viewStageBadge.className = `inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold border ${stage.badgeCls}`;
+        els.viewStageBadge.textContent = stage.title;
+        els.viewStageDesc.textContent = stage.desc;
+        els.viewStageMeta.textContent = stage.age;
+      } else {
+        els.viewStageBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold border bg-slate-100 text-slate-600 border-slate-200';
+        els.viewStageBadge.textContent = 'المرحلة الحالية: ---';
+        els.viewStageDesc.textContent = 'الصق بيانات الطالب أو أدخل المستوى الحالي لعرض تفاصيل المرحلة';
+        els.viewStageMeta.textContent = 'العمر المقترح: ---';
+      }
+    }
+
+    function updateStrengthForCurrentLevel() {
+      const activeCode = detectLevelCode(els.currentLevel.value);
+      const activeLevelObj = GEJ_LEVELS.find(l => l.id === activeCode);
+      if (!activeLevelObj) return;
       const stage = STAGE_INFO[activeLevelObj.band];
+      const newAchievement = stage ? stage.strengthAchievement : '';
+      if (!newAchievement) return;
 
-      els.levelsStrip.innerHTML = '';
-      GEJ_LEVELS.forEach(lvl => {
-        const isActive = lvl.id === activeCode;
-        const cell = document.createElement('div');
-        cell.className = isActive
-          ? `rounded-lg py-1.5 text-center font-black text-xs text-white ${lvl.activeBg} shadow-md ring-2 ring-offset-1 ring-navy-900 scale-105 transition`
-          : `rounded-lg py-1.5 text-center font-extrabold text-[11px] border ${lvl.bg} ${lvl.text} ${lvl.border} opacity-85`;
-        cell.textContent = lvl.id;
-        els.levelsStrip.appendChild(cell);
-      });
+      const knownAchievements = Object.values(STAGE_INFO).map(s => s.strengthAchievement);
+      const lines = els.strengthsInput.value
+        .split('\n')
+        .map(l => l.trim())
+        .filter(Boolean);
 
-      els.viewStageBadge.className = `inline-flex items-center gap-1.5 border px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${stage.badgeClass}`;
-      els.viewStageBadge.textContent = stage.badge;
-      els.viewStageGoal.textContent = stage.goal;
-      els.viewStageMeta.textContent = stage.meta;
+      const idx = lines.findIndex(line =>
+        line === lastStageAchievement || knownAchievements.includes(line)
+      );
+
+      if (idx !== -1) {
+        lines[idx] = newAchievement;
+      } else if (els.strengthsInput.value.trim() !== '') {
+        lines.unshift(newAchievement);
+      } else {
+        lines.push(newAchievement);
+      }
+
+      lastStageAchievement = newAchievement;
+      els.strengthsInput.value = lines.join('\n');
     }
 
-    function updatePeriodLabels() {
-      const start = els.dateFrom.value ? new Date(els.dateFrom.value + 'T00:00:00') : new Date('2026-10-28T00:00:00');
-      const end = els.dateTo.value ? new Date(els.dateTo.value + 'T00:00:00') : new Date('2026-12-28T00:00:00');
-      const startMonth = ARABIC_MONTHS[start.getMonth()];
-      const endMonth = ARABIC_MONTHS[end.getMonth()];
-      const year = end.getFullYear();
+    /* ================================================================
+       DATE RANGE & CHART CALCULATIONS
+    ================================================================ */
+    function formatPeriodText() {
+      const fromVal = els.dateFrom.value;
+      const toVal = els.dateTo.value;
+      if (!fromVal || !toVal) return '---';
+      const d1 = new Date(fromVal);
+      const d2 = new Date(toVal);
+      if (isNaN(d1) || isNaN(d2)) return '---';
 
-      els.viewReportPeriod.textContent = startMonth === endMonth
-        ? `📅 فترة التقرير: ${endMonth} ${year}`
-        : `📅 فترة التقرير: ${startMonth} – ${endMonth} ${year}`;
-      els.viewClassesTitle.textContent = `حصص شهر ${endMonth}`;
+      const m1 = ARABIC_MONTHS[d1.getMonth()];
+      const m2 = ARABIC_MONTHS[d2.getMonth()];
+      const y1 = d1.getFullYear();
+      const y2 = d2.getFullYear();
+
+      if (y1 === y2 && m1 === m2) return `${m1} ${y1}`;
+      if (y1 === y2) return `${m1} – ${m2} ${y1}`;
+      return `${m1} ${y1} – ${m2} ${y2}`;
+    }
+
+    function updateClassesMonthTitle() {
+      const toVal = els.dateTo.value;
+      if (!toVal) {
+        els.viewClassesTitle.textContent = 'حضور الحصص للشهر';
+        return;
+      }
+      const d2 = new Date(toVal);
+      if (isNaN(d2)) return;
+      els.viewClassesTitle.textContent = `حصص شهر ${ARABIC_MONTHS[d2.getMonth()]}`;
     }
 
     function recalcPointsFromDuration() {
-      const start = els.dateFrom.value ? new Date(els.dateFrom.value + 'T00:00:00') : new Date('2026-10-28T00:00:00');
-      const end = els.dateTo.value ? new Date(els.dateTo.value + 'T00:00:00') : new Date('2026-12-28T00:00:00');
-      const days = Math.max(1, Math.abs(end.getTime() - start.getTime()) / 86400000);
-      const months = Math.max(0.25, days / 30);
-      const monthlyAvg = parseInt(els.monthlyAvgClasses.value, 10) || 12;
-      const calculated = Math.min(60, Math.max(4, Math.round(months * monthlyAvg)));
+      const fromVal = els.dateFrom.value;
+      const toVal = els.dateTo.value;
+      const avg = Math.max(1, parseInt(els.monthlyAvgClasses.value, 10) || 12);
+      if (!fromVal || !toVal) return;
 
-      els.chartPointsCount.value = calculated;
-      els.chartPointsSlider.value = calculated;
-    }
+      const d1 = new Date(fromVal);
+      const d2 = new Date(toVal);
+      const diffDays = Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)));
+      const months = Math.max(0.5, diffDays / 30);
+      const pts = Math.min(60, Math.max(4, Math.round(months * avg)));
 
-    function formatDateISO(date) {
-      const y = date.getFullYear();
-      const m = String(date.getMonth() + 1).padStart(2, '0');
-      const d = String(date.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
-    function formatShortLabel(date) {
-      const m = String(date.getMonth() + 1).padStart(2, '0');
-      const d = String(date.getDate()).padStart(2, '0');
-      return `${m}-${d}`;
+      els.chartPointsCount.value = pts;
+      els.chartPointsSlider.value = pts;
     }
 
     function generateDatesAndCurves() {
-      const start = els.dateFrom.value ? new Date(els.dateFrom.value + 'T00:00:00') : new Date('2026-10-28T00:00:00');
-      const end = els.dateTo.value ? new Date(els.dateTo.value + 'T00:00:00') : new Date('2026-12-28T00:00:00');
+      const fromVal = els.dateFrom.value;
+      const toVal = els.dateTo.value;
+      const count = Math.min(60, Math.max(4, parseInt(els.chartPointsCount.value, 10) || 24));
+      const speakingPct = Math.min(100, Math.max(0, parseFloat(els.speakingRate.value) || 0));
+      const baseStudent = speakingPct / 100;
+      const peerAvg = 0.38;
 
-      const minTime = Math.min(start.getTime(), end.getTime());
-      const maxTime = Math.max(start.getTime(), end.getTime());
-      const span = Math.max(maxTime - minTime, 86400000);
+      currentLabels = [];
+      currentStudentData = [];
+      currentAvgData = [];
 
-      let count = parseInt(els.chartPointsCount.value, 10) || 24;
-      count = Math.min(60, Math.max(4, count));
+      const start = fromVal ? new Date(fromVal) : new Date(Date.now() - 60 * 86400000);
+      const end = toVal ? new Date(toVal) : new Date();
+      const span = Math.max(86400000, end - start);
 
-      const labels = [];
       for (let i = 0; i < count; i++) {
-        const ratio = count === 1 ? 0 : i / (count - 1);
-        const ts = minTime + ratio * span;
-        labels.push(formatShortLabel(new Date(ts)));
+        const ratio = count === 1 ? 1 : i / (count - 1);
+        const dt = new Date(start.getTime() + span * ratio);
+        const mm = String(dt.getMonth() + 1).padStart(2, '0');
+        const dd = String(dt.getDate()).padStart(2, '0');
+        currentLabels.push(`${mm}-${dd}`);
+
+        if (baseStudent <= 0.01) {
+          currentStudentData.push(0);
+          currentAvgData.push(peerAvg);
+        } else {
+          // Smooth realistic wave around student's monthly speaking rate
+          const wave = Math.sin(i * 0.95) * 0.08 + Math.cos(i * 0.55) * 0.04;
+          const jitter = (Math.sin(i * 2.7) * 0.02);
+          const sVal = Math.max(0.05, Math.min(0.95, Number((baseStudent + wave + jitter).toFixed(2))));
+          const aVal = Number((peerAvg + Math.sin(i * 0.7) * 0.015).toFixed(2));
+          currentStudentData.push(sVal);
+          currentAvgData.push(aVal);
+        }
       }
 
-      const speakingRatePercent = parseInt(els.speakingRate.value, 10) || 44;
-      const base = Math.min(0.55, Math.max(0.20, speakingRatePercent / 100));
-
-      const studentData = [];
-      const avgData = [];
-      for (let i = 0; i < count; i++) {
-        const wave = Math.sin(i * 1.1) * 0.08 + Math.cos(i * 0.55) * 0.04;
-        const val = Math.min(0.60, Math.max(0.18, base + wave));
-        studentData.push(Number(val.toFixed(2)));
-
-        const avgVal = 0.37 + Math.sin(i * 0.9) * 0.015;
-        avgData.push(Number(avgVal.toFixed(2)));
-      }
-
-      currentLabels = labels;
-      currentStudentData = studentData;
-      currentAvgData = avgData;
-      updatePeriodLabels();
-      updateChart();
+      renderChart();
     }
 
-    function updateChart() {
+    function renderChart() {
       const ctx = document.getElementById('comparisonChart').getContext('2d');
+      if (comparisonChart) comparisonChart.destroy();
 
-      if (comparisonChart) {
-        comparisonChart.data.labels = currentLabels;
-        comparisonChart.data.datasets[0].data = currentStudentData;
-        comparisonChart.data.datasets[0].label = `الطالب (${els.studentName.value || 'Student'})`;
-        comparisonChart.data.datasets[1].data = currentAvgData;
-        comparisonChart.update();
-        return;
-      }
-
-      const gradient = ctx.createLinearGradient(0, 0, 0, 210);
-      gradient.addColorStop(0, 'rgba(59, 130, 246, 0.22)');
+      const gradient = ctx.createLinearGradient(0, 0, 0, 180);
+      gradient.addColorStop(0, 'rgba(59, 130, 246, 0.25)');
       gradient.addColorStop(1, 'rgba(59, 130, 246, 0.01)');
 
       comparisonChart = new Chart(ctx, {
@@ -936,27 +948,27 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
           labels: currentLabels,
           datasets: [
             {
-              label: `الطالب (${els.studentName.value || 'Qoutshajan'})`,
+              label: 'الطالب',
               data: currentStudentData,
               borderColor: '#3b82f6',
               backgroundColor: gradient,
-              borderWidth: 2.8,
+              borderWidth: 2.5,
               tension: 0.42,
               fill: true,
-              pointRadius: 3,
+              pointRadius: currentLabels.length > 30 ? 2 : 3,
               pointBackgroundColor: '#ffffff',
               pointBorderColor: '#3b82f6',
               pointBorderWidth: 2
             },
             {
-              label: 'متوسط طلاب نفس المستوى',
+              label: 'متوسط نفس المستوى',
               data: currentAvgData,
               borderColor: '#ec4899',
               backgroundColor: 'transparent',
-              borderWidth: 2.4,
-              tension: 0.42,
+              borderWidth: 2,
+              tension: 0.35,
               fill: false,
-              pointRadius: 2.5,
+              pointRadius: currentLabels.length > 30 ? 1.5 : 2.5,
               pointBackgroundColor: '#ffffff',
               pointBorderColor: '#ec4899',
               pointBorderWidth: 1.8
@@ -966,36 +978,37 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          animation: { duration: 250 },
+          animation: false,
           plugins: {
             legend: { display: false },
             tooltip: {
-              mode: 'index',
-              intersect: false,
+              enabled: true,
               backgroundColor: '#0b1e36',
-              titleFont: { family: 'Cairo', weight: 'bold' },
-              bodyFont: { family: 'Cairo' }
+              titleFont: { family: 'Cairo', size: 11 },
+              bodyFont: { family: 'Cairo', size: 11 }
             }
           },
           scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: '#64748b',
+                font: { size: 9, weight: '600' },
+                maxRotation: 45,
+                minRotation: 30,
+                autoSkip: true,
+                maxTicksLimit: 18
+              }
+            },
             y: {
               min: 0,
-              max: 0.65,
+              max: 0.75,
+              grid: { color: '#e2e8f0' },
               ticks: {
                 stepSize: 0.1,
                 color: '#64748b',
-                font: { size: 11, family: 'Cairo', weight: '600' }
-              },
-              grid: { color: 'rgba(148, 163, 184, 0.2)' }
-            },
-            x: {
-              ticks: {
-                color: '#64748b',
-                maxRotation: 35,
-                minRotation: 20,
-                font: { size: 10, family: 'Cairo', weight: '600' }
-              },
-              grid: { display: false }
+                font: { size: 10, weight: '600' }
+              }
             }
           }
         }
@@ -1003,284 +1016,224 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
     }
 
     /* ================================================================
-       RENDER LIVE PREVIEW FROM FORM INPUTS
+       SYNC LIVE PREVIEW
     ================================================================ */
-    function renderList(container, rawText, type) {
-      const lines = rawText.split('\n').map(l => l.trim()).filter(Boolean);
-      container.innerHTML = '';
-      lines.forEach(line => {
-        const li = document.createElement('li');
-        li.className = 'flex items-start gap-2';
-        const iconSvg = type === 'strength'
-          ? `<span class="mt-0.5 w-4 h-4 rounded-full bg-emerald-500 text-white shrink-0 flex items-center justify-center">
-               <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-             </span>`
-          : `<span class="mt-0.5 w-4 h-4 rounded-full bg-amber-500 text-white shrink-0 flex items-center justify-center">
-               <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-             </span>`;
-        li.innerHTML = `${iconSvg}<span class="leading-snug">${line}</span>`;
-        container.appendChild(li);
-      });
+    function renderBulletList(ulEl, text, iconBg, iconColor, symbol) {
+      const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+      if (lines.length === 0) {
+        ulEl.innerHTML = `<li class="text-slate-400 text-[11px]">---</li>`;
+        return;
+      }
+      ulEl.innerHTML = lines.map(line => `
+        <li class="flex items-start gap-2">
+          <span class="w-4 h-4 mt-0.5 rounded-full ${iconBg} ${iconColor} flex items-center justify-center text-[9px] font-black shrink-0">${symbol}</span>
+          <span>${line}</span>
+        </li>
+      `).join('');
     }
 
     function syncPreview() {
-      const name = els.studentName.value.trim() || 'الطالب';
+      const name = els.studentName.value.trim() || '---';
       els.viewStudentName.textContent = name;
       els.viewFooterName.textContent = name;
-      els.legendStudentName.textContent = name;
-      els.viewInitialLevel.textContent = els.initialLevel.value.trim() || 'Level 1';
-      els.viewCurrentLevel.textContent = els.currentLevel.value.trim() || 'Level 1';
+      els.legendStudentName.textContent = name === '---' ? 'الطالب' : name;
+      els.viewInitialLevel.textContent = els.initialLevel.value.trim() || '---';
+      els.viewCurrentLevel.textContent = els.currentLevel.value.trim() || '---';
+      els.viewReportPeriod.textContent = `📅 فترة التقرير: ${formatPeriodText()}`;
+      updateClassesMonthTitle();
 
-      const rv = Math.min(100, Math.max(0, parseInt(els.reviewRate.value, 10) || 0));
-      els.viewReviewRate.textContent = rv;
-      els.barReviewRate.style.width = `${rv}%`;
-      els.viewReviewNote.textContent = els.reviewNote.value.trim();
+      const rev = Math.min(100, Math.max(0, parseInt(els.reviewRate.value, 10) || 0));
+      els.viewReviewRate.textContent = rev;
+      els.barReviewRate.style.width = rev + '%';
+      els.viewReviewNote.textContent = els.reviewNote.value.trim() || '---';
 
-      const sp = Math.min(100, Math.max(0, parseInt(els.speakingRate.value, 10) || 0));
-      els.viewSpeakingRate.textContent = sp;
-      els.barSpeakingRate.style.width = `${sp}%`;
-      els.viewExceedPercent.textContent = els.exceedPercent.value || 0;
-      els.viewSpeakingSubtitle.textContent = els.speakingSubtitle.value.trim();
+      const spk = Math.min(100, Math.max(0, parseInt(els.speakingRate.value, 10) || 0));
+      const exc = Math.min(100, Math.max(0, parseInt(els.exceedPercent.value, 10) || 0));
+      els.viewSpeakingRate.textContent = spk;
+      els.viewExceedPercent.textContent = exc;
+      els.barSpeakingRate.style.width = Math.min(100, spk * 1.4) + '%';
+      els.viewSpeakingSubtitle.textContent = els.speakingSubtitle.value.trim() || '---';
 
-      els.viewClassesCount.textContent = els.classesCount.value || 0;
-      els.viewClassesSubtitle.textContent = els.classesSubtitle.value.trim();
+      const prv = Math.min(100, Math.max(0, parseInt(els.previewRate.value, 10) || 0));
+      els.viewPreviewRate.textContent = prv;
+      els.barPreviewRate.style.width = prv + '%';
+      els.viewPreviewNote.textContent = els.previewNote.value.trim() || '---';
 
-      const pv = Math.min(100, Math.max(0, parseInt(els.previewRate.value, 10) || 0));
-      els.viewPreviewRate.textContent = pv;
-      els.barPreviewRate.style.width = `${pv}%`;
-      els.viewPreviewNote.textContent = els.previewNote.value.trim();
+      const clsCnt = Math.max(0, parseInt(els.classesCount.value, 10) || 0);
+      const clsAvg = Math.max(1, parseInt(els.monthlyAvgClasses.value, 10) || 12);
+      els.viewClassesCount.textContent = clsCnt;
+      els.barClassesRate.style.width = Math.min(100, Math.round((clsCnt / Math.max(clsAvg, 12)) * 100)) + '%';
+      els.viewClassesSubtitle.textContent = els.classesSubtitle.value.trim() || '---';
 
-      els.viewGraphBadge.textContent = els.graphBadgeText.value.trim();
+      els.viewGraphBadge.textContent = `✨ ${els.graphBadgeText.value.trim() || '---'}`;
 
       renderLevelsRoadmap(els.currentLevel.value);
-      updatePeriodLabels();
-      renderList(els.viewStrengthsList, els.strengthsInput.value, 'strength');
-      renderList(els.viewNextStepsList, els.nextStepsInput.value, 'next');
-
-      updateChart();
+      renderBulletList(els.viewStrengthsList, els.strengthsInput.value, 'bg-emerald-100', 'text-emerald-700', '✓');
+      renderBulletList(els.viewNextStepsList, els.nextStepsInput.value, 'bg-amber-100', 'text-amber-700', '•');
     }
 
     /* ================================================================
-       SMART PARSER FOR MAGIC MIRROR CTRL+A TEXT
+       SMART PARSER FOR MAGIC MIRROR (Ctrl+A)
     ================================================================ */
-    function parseMagicMirrorText(text) {
-      if (!text || !text.trim()) {
-        showToast('يرجى لصق النص المنسوخ من الصفحة أولاً', '⚠️');
+    function parseMagicMirrorText(raw) {
+      if (!raw || raw.trim().length < 10) {
+        showToast('برجاء لصق نص بيانات الطالب أولاً', '⚠️');
         return;
       }
 
       // 1. Student Name
-      const nameMatch = text.match(/([A-Za-z0-9\u0600-\u06FF\s_-]+?)'s\s+Learning\s+Portrait/i);
-      if (nameMatch) {
-        els.studentName.value = nameMatch[1].trim().split('\n').pop().trim();
-      }
+      const nameMatch = raw.match(/([A-Za-z0-9_\s'-]+?)'s Learning Portrait/i);
+      if (nameMatch) els.studentName.value = nameMatch[1].trim();
 
-      // 2. Initial Level
-      const initMatch = text.match(/Initial Level:\s*([^\n\r]+)/i);
-      if (initMatch) {
-        els.initialLevel.value = initMatch[1].trim();
-      }
+      // 2. Levels
+      const initMatch = raw.match(/Initial Level:\s*([^\n\r]+)/i);
+      if (initMatch) els.initialLevel.value = initMatch[1].trim();
 
-      // 3. Current Level
-      const currMatch = text.match(/Current Level:\s*([^\n\r]+)/i);
-      if (currMatch) {
-        els.currentLevel.value = currMatch[1].trim().replace(/Unit/i, '- Unit').replace(/\s+/g, ' ');
-      }
+      const currMatch = raw.match(/Current Level:\s*([^\n\r]+)/i);
+      if (currMatch) els.currentLevel.value = currMatch[1].trim();
 
-      // 4. Monthly Speaking Rate
-      const speakMatch = text.match(/Monthly Speaking Rate\s*(\d+)\s*%/i);
-      if (speakMatch) {
-        els.speakingRate.value = parseInt(speakMatch[1], 10);
-      }
+      // 3. Speaking Rate & Exceed %
+      const spkMatch = raw.match(/Monthly Speaking Rate\s*(\d+)%/i);
+      if (spkMatch) els.speakingRate.value = spkMatch[1];
 
-      // 5. Exceeds X% of students
-      const exceedMatch = text.match(/Output exceeds\s*(\d+)\s*%\s*of students/i);
-      if (exceedMatch) {
-        els.exceedPercent.value = exceedMatch[1];
-      }
+      const excMatch = raw.match(/Output exceeds\s*(\d+)%\s*of students/i);
+      if (excMatch) els.exceedPercent.value = excMatch[1];
 
-      // 6. Teacher sentence ratio
-      const ratioMatch = text.match(/speaks\s*([\d.]+)\s*sentences,\s*the child can speak\s*([\d.]+)\s*sentence/i);
+      const ratioMatch = raw.match(/foreign teacher speaks\s*([\d.]+)\s*sentences,\s*the child can speak\s*(\d+)\s*sentence/i);
       if (ratioMatch) {
-        els.speakingSubtitle.value = `يتحدث جملة مقابل كل ${ratioMatch[1]} جملة من المعلم`;
+        els.speakingSubtitle.value = `يتحدث ${ratioMatch[2]} جملة مقابل كل ${ratioMatch[1]} جملة من المعلم`;
+      } else {
+        els.speakingSubtitle.value = 'تفاعل صوتي جيد ومشاركة مستمرة أثناء الحصة';
       }
 
-      // 7. Review Completion Rate
-      const reviewMatch = text.match(/Review Completion Rate\s*(\d+)\s*%/i);
-      if (reviewMatch) {
-        const rv = parseInt(reviewMatch[1], 10);
+      // 4. Review & Preview Rates
+      const revMatch = raw.match(/Review Completion Rate\s*(\d+)%/i);
+      if (revMatch) {
+        const rv = parseInt(revMatch[1], 10);
         els.reviewRate.value = rv;
         els.reviewNote.value = rv >= 80
           ? 'التزام ممتاز بتثبيت المعلومة بعد كل حصة'
           : rv >= 50
-            ? 'مراجعة جيدة — يمكن زيادتها لترسيخ الكلمات'
-            : 'تحتاج إلى متابعة بعد الحصة لتثبيت المعلومة';
+            ? 'متابعة جيدة للمراجعة ويمكن تعزيزها أكثر'
+            : 'فرصة رائعة لتفعيل المراجعة بعد الحصة';
       }
 
-      // 8. Preview Completion Rate
-      const previewMatch = text.match(/Preview Completion Rate\s*(\d+)\s*%/i);
-      if (previewMatch) {
-        const pv = parseInt(previewMatch[1], 10);
+      const prvMatch = raw.match(/Preview Completion Rate\s*(\d+)%/i);
+      if (prvMatch) {
+        const pv = parseInt(prvMatch[1], 10);
         els.previewRate.value = pv;
         els.previewNote.value = pv >= 80
-          ? 'تحضير ممتاز يرفع تركيز الطالب في الحصة'
+          ? 'تحضير ممتاز يرفع الجاهزية والتركيز بالحصة'
           : pv >= 40
             ? 'مجهود جيد — وزيادته ترفع تركيز الطالب في الحصة'
-            : 'تفعيل التحضير يرفع ثقة الطالب أثناء الحصة';
+            : 'تفعيل التحضير قبل الحصة يسرّع الاستيعاب';
       }
 
-      // 9. Class consumption this month
-      const consumeMatch = text.match(/class consumption for the current month is\s*(\d+)/i);
-      if (consumeMatch) {
-        els.classesCount.value = parseInt(consumeMatch[1], 10);
-      }
+      // 5. Attendance & Monthly Average
+      const consMatch = raw.match(/class consumption for the current month is\s*(\d+)/i);
+      const attendedMatch = raw.match(/Courses attended this month\s*(\d+)/i);
+      const avgMatch = raw.match(/Monthly average of completed classes\s*(\d+)/i);
+      const lastDaysMatch = raw.match(/last class was held\s*(\d+)\s*days? ago/i);
 
-      // 10. Monthly average & last class days ago
-      const avgMatch = text.match(/Monthly average of completed classes\s*(\d+)/i);
-      const lastDayMatch = text.match(/last class was held\s*(\d+)\s*days?\s*ago/i);
-      if (avgMatch) {
-        els.monthlyAvgClasses.value = parseInt(avgMatch[1], 10);
-      }
-      if (avgMatch || lastDayMatch) {
-        const avgStr = avgMatch ? `متوسط ${avgMatch[1]} حصة شهرياً` : 'حضور منتظم';
-        const lastStr = lastDayMatch
-          ? (lastDayMatch[1] === '1' ? 'آخر حصة منذ يوم' : `آخر حصة منذ ${lastDayMatch[1]} أيام`)
-          : '';
-        els.classesSubtitle.value = lastStr ? `${avgStr} • ${lastStr}` : avgStr;
-      }
+      const classesVal = consMatch ? consMatch[1] : (attendedMatch ? attendedMatch[1] : '0');
+      els.classesCount.value = classesVal;
+      if (avgMatch) els.monthlyAvgClasses.value = avgMatch[1];
 
-      // 11. Strengths & Next Steps (NO mobile mention, NO internal notes, NO picture book)
-      const sName = els.studentName.value || 'الطالب';
-      const activeCodeForStrength = detectLevelCode(els.currentLevel.value);
-      const activeLevelForStrength = GEJ_LEVELS.find(l => l.id === activeCodeForStrength) || GEJ_LEVELS[2];
-      const stageForStrength = STAGE_INFO[activeLevelForStrength.band];
+      const subParts = [];
+      if (avgMatch) subParts.push(`متوسط ${avgMatch[1]} حصة شهرياً`);
+      if (lastDaysMatch) {
+        const d = parseInt(lastDaysMatch[1], 10);
+        subParts.push(d <= 1 ? 'آخر حصة منذ يوم' : `آخر حصة منذ ${d} أيام`);
+      }
+      els.classesSubtitle.value = subParts.join(' • ') || 'انتظام ومتابعة مستمرة للحصص';
+
+      // 6. Graph badge
+      const excNum = parseInt(els.exceedPercent.value, 10) || 0;
+      els.graphBadgeText.value = excNum >= 70
+        ? 'أداء متميز: تفوق ملحوظ ومستمر في التفاعل الصوتي'
+        : 'تفاعل إيجابي ومتوازن مع فرص ممتازة للتطور المستمر';
+
+      // 7. Strengths (auto-includes current level achievement)
+      const activeCode = detectLevelCode(els.currentLevel.value);
+      const activeLevelObj = GEJ_LEVELS.find(l => l.id === activeCode) || GEJ_LEVELS[2];
+      const stageForStrength = STAGE_INFO[activeLevelObj.band];
+      lastStageAchievement = stageForStrength ? stageForStrength.strengthAchievement : '';
 
       const strengths = [];
-      if (stageForStrength && stageForStrength.strengthAchievement) {
-        strengths.push(stageForStrength.strengthAchievement);
-      }
-      if (parseInt(els.exceedPercent.value, 10) >= 60) {
+      if (lastStageAchievement) strengths.push(lastStageAchievement);
+      if (excNum >= 60) {
         strengths.push('طلاقة وثقة عالية في التفاعل والتحدث مع المعلمين بالإنجليزية');
       }
-      if (parseInt(els.reviewRate.value, 10) >= 75) {
-        strengths.push(`التزام استثنائي بالمراجعة بعد الحصص بنسبة إنجاز بلغت ${els.reviewRate.value}%`);
+      const revVal = parseInt(els.reviewRate.value, 10) || 0;
+      if (revVal >= 75) {
+        strengths.push(`التزام استثنائي بالمراجعة بعد الحصص بنسبة إنجاز بلغت ${revVal}%`);
       }
-      if (parseInt(els.classesCount.value, 10) > 0) {
-        strengths.push(`معدل حضور منتظم ومستمر (تمت تغطية ${els.classesCount.value} حصة هذا الشهر)`);
+      if (parseInt(classesVal, 10) >= 8) {
+        strengths.push(`معدل حضور منتظم ومستمر (تمت تغطية ${classesVal} حصة هذا الشهر)`);
       }
-      strengths.push('استجابة وتفاعل سريع ومستقر طوال الشهر الماضي');
+      strengths.push('استجابة وتفاعل مستقر يدعم التقدم التدريجي في اللغة');
       els.strengthsInput.value = strengths.join('\n');
 
+      // 8. Next Steps (filtering out mobile usage & picture book completely!)
       const nextSteps = [];
-      const pvVal = parseInt(els.previewRate.value, 10);
-      if (pvVal < 80) {
-        nextSteps.push(`رفع نسبة التحضير المسبق قبل الحصص (حالياً ${pvVal}%) لتعزيز الاستيعاب السريع`);
+      const prvVal = parseInt(els.previewRate.value, 10) || 0;
+      if (prvVal < 80) {
+        nextSteps.push(`رفع نسبة التحضير قبل الحصة (حالياً ${prvVal}%) لتعزيز الاستيعاب السريع`);
       }
-      if (/UnitTest unfinished|Unit Diagnostic Completion Rate\s*0%/i.test(text)) {
+      if (/Last UnitTest unfinished/i.test(raw) || /Unit Diagnostic Completion Rate\s*0%/i.test(raw)) {
         nextSteps.push('إكمال اختبار الوحدة (Unit Test) لقياس مدى تمكن الطالب من المفاهيم');
       }
-      if (/teacher is not fixed|class time is not fixed/i.test(text)) {
-        const femalePref = /Prefer female teachers/i.test(text) ? ' (مع مراعاة تفضيل المعلمات الإناث)' : '';
-        nextSteps.push(`تثبيت معلمة مناسبة ومواعيد منتظمة${femalePref} لزيادة الاستقرار والارتياح في التحدث`);
+      if (/teacher is not fixed/i.test(raw)) {
+        const prefFemale = /Prefer female teachers/i.test(raw) ? ' (مع مراعاة تفضيل المعلمات الإناث)' : '';
+        nextSteps.push(`تثبيت معلمة مناسبة ومواعيد منتظمة${prefFemale} لزيادة الاستقرار والارتياح في التحدث`);
+      } else if (/class time is not fixed/i.test(raw)) {
+        nextSteps.push('تثبيت مواعيد أسبوعية منتظمة لدعم استمرارية التقدم');
       }
       if (nextSteps.length === 0) {
-        nextSteps.push(`الاستمرار على نفس الوتيرة الرائعة لدعم تميز ${sName}`);
+        nextSteps.push('الاستمرار على نفس الوتيرة الرائعة في الحضور والمراجعة الدورية');
       }
       els.nextStepsInput.value = nextSteps.join('\n');
 
       recalcPointsFromDuration();
       generateDatesAndCurves();
       syncPreview();
-      showToast('تم تحليل البيانات وتحديث التقرير بنجاح!');
+      showToast('تم تحليل البيانات وتحديث التقرير بنجاح! ✨');
     }
 
     /* ================================================================
-       EXPORT AS HIGH-RES PNG USING html-to-image (FIXES ARABIC TEXT!)
+       EMPTY STATE & SAMPLE LOADER
     ================================================================ */
-    async function captureWithHtmlToImage(mode = 'dataUrl') {
-      const card = document.getElementById('reportCard');
-      const canvas = document.getElementById('comparisonChart');
+    function initEmptyState() {
+      els.studentName.value = '';
+      els.initialLevel.value = '';
+      els.currentLevel.value = '';
+      els.reviewRate.value = '0';
+      els.reviewNote.value = '';
+      els.speakingRate.value = '0';
+      els.exceedPercent.value = '0';
+      els.speakingSubtitle.value = '';
+      els.classesCount.value = '0';
+      els.monthlyAvgClasses.value = '12';
+      els.classesSubtitle.value = '';
+      els.previewRate.value = '0';
+      els.previewNote.value = '';
+      els.graphBadgeText.value = '';
+      els.strengthsInput.value = '';
+      els.nextStepsInput.value = '';
+      lastStageAchievement = '';
 
-      // Wait for Google Fonts (Cairo) to be fully loaded
-      if (document.fonts && document.fonts.ready) {
-        await document.fonts.ready;
-      }
+      // Default Date Range: last 2 months ending today
+      const today = new Date();
+      const twoMonthsAgo = new Date(today.getTime() - 60 * 86400000);
+      els.dateTo.value = today.toISOString().split('T')[0];
+      els.dateFrom.value = twoMonthsAgo.toISOString().split('T')[0];
 
-      // Snapshot Chart.js canvas as a crisp PNG <img> so SVG foreignObject always renders it cleanly
-      const tempImg = document.createElement('img');
-      tempImg.src = canvas.toDataURL('image/png', 1.0);
-      tempImg.style.width = '100%';
-      tempImg.style.height = '100%';
-      tempImg.style.objectFit = 'contain';
-      tempImg.style.display = 'block';
-
-      const prevDisplay = canvas.style.display;
-      canvas.style.display = 'none';
-      canvas.parentNode.appendChild(tempImg);
-
-      try {
-        const options = {
-          pixelRatio: 2.5,
-          cacheBust: true,
-          backgroundColor: '#f4f7fb',
-          width: 900
-        };
-
-        if (mode === 'blob') {
-          return await window.htmlToImage.toBlob(card, options);
-        }
-        return await window.htmlToImage.toPng(card, options);
-      } finally {
-        tempImg.remove();
-        canvas.style.display = prevDisplay;
-      }
+      recalcPointsFromDuration();
+      generateDatesAndCurves();
+      syncPreview();
     }
 
-    els.downloadBtn.addEventListener('click', async () => {
-      const originalText = els.downloadBtn.innerHTML;
-      els.downloadBtn.disabled = true;
-      els.downloadBtn.innerHTML = '<span>جاري تجهيز الصورة...</span>';
-
-      try {
-        const dataUrl = await captureWithHtmlToImage('dataUrl');
-        const link = document.createElement('a');
-        const safeName = (els.studentName.value.trim() || 'Student').replace(/\s+/g, '_');
-        link.download = `${safeName}_51Talk_Report.png`;
-        link.href = dataUrl;
-        link.click();
-        showToast('تم تحميل التقرير بحروف عربية سليمة ودقة عالية!');
-      } catch (err) {
-        console.error(err);
-        showToast('حدث خطأ أثناء تحميل الصورة، حاول مرة أخرى', '❌');
-      } finally {
-        els.downloadBtn.disabled = false;
-        els.downloadBtn.innerHTML = originalText;
-      }
-    });
-
-    els.copyImgBtn.addEventListener('click', async () => {
-      const originalText = els.copyImgBtn.innerHTML;
-      els.copyImgBtn.disabled = true;
-      els.copyImgBtn.innerHTML = 'جاري النسخ...';
-
-      try {
-        const blob = await captureWithHtmlToImage('blob');
-        if (!blob) throw new Error('Empty blob');
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-        showToast('تم نسخ الصورة للحافظة! الصقها مباشرة في واتساب');
-      } catch (err) {
-        console.error(err);
-        showToast('المتصفح منع النسخ المباشر، استخدم زر تحميل PNG', 'ℹ️');
-      } finally {
-        els.copyImgBtn.disabled = false;
-        els.copyImgBtn.innerHTML = originalText;
-      }
-    });
-
-    /* ================================================================
-       LOAD DEFAULT VALUES ON START
-    ================================================================ */
-    function loadDefaultQoutshajan() {
+    function loadSampleQoutshajan() {
       els.studentName.value = 'Qoutshajan';
       els.initialLevel.value = 'Level 1';
       els.currentLevel.value = 'Level 1 - Unit 12';
@@ -1288,42 +1241,82 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       els.reviewNote.value = 'التزام ممتاز بتثبيت المعلومة بعد كل حصة';
       els.speakingRate.value = '44';
       els.exceedPercent.value = '82';
-      els.speakingSubtitle.value = 'يتحدث جملة مقابل كل 1.3 جملة من المعلم';
+      els.speakingSubtitle.value = 'يتحدث 1 جملة مقابل كل 1.3 جملة من المعلم';
+      els.previewRate.value = '46';
+      els.previewNote.value = 'مجهود جيد — وزيادته ترفع تركيز الطالب في الحصة';
       els.classesCount.value = '18';
       els.monthlyAvgClasses.value = '12';
       els.classesSubtitle.value = 'متوسط 12 حصة شهرياً • آخر حصة منذ يوم';
-      els.previewRate.value = '46';
-      els.previewNote.value = 'مجهود جيد — وزيادته ترفع تركيز الطالب في الحصة';
       els.graphBadgeText.value = 'أداء متميز: تفوق ملحوظ ومستمر في التفاعل الصوتي';
 
-      // Default Date Range: last 2 months -> 2 * 12 = 24 chart points automatically!
-      els.dateFrom.value = '2026-10-28';
-      els.dateTo.value = '2026-12-28';
-      recalcPointsFromDuration();
-
+      lastStageAchievement = STAGE_INFO.a1.strengthAchievement;
       els.strengthsInput.value = [
         STAGE_INFO.a1.strengthAchievement,
         'طلاقة وثقة عالية في التفاعل والتحدث مع المعلمين بالإنجليزية',
         'التزام استثنائي بالمراجعة بعد الحصص بنسبة إنجاز بلغت 96%',
-        'معدل حضور منتظم ومستمر (تمت تغطية 18 حصة هذا الشهر)',
-        'استجابة وتفاعل سريع ومستقر طوال الشهر الماضي'
+        'معدل حضور منتظم ومستمر (تمت تغطية 18 حصة هذا الشهر)'
       ].join('\n');
 
       els.nextStepsInput.value = [
-        'رفع نسبة التحضير المسبق قبل الحصص (حالياً 46%) لتعزيز الاستيعاب السريع',
+        'رفع نسبة التحضير قبل الحصة (حالياً 46%) لتعزيز الاستيعاب السريع',
         'إكمال اختبار الوحدة (Unit Test) لقياس مدى تمكن الطالب من المفاهيم',
-        'تثبيت معلمة مناسبة ومواعيد منتظمة لزيادة الاستقرار والارتياح في التحدث'
+        'تثبيت معلمة مناسبة ومواعيد منتظمة (مع مراعاة تفضيل المعلمات الإناث) لزيادة الاستقرار والارتياح في التحدث'
       ].join('\n');
 
+      recalcPointsFromDuration();
       generateDatesAndCurves();
       syncPreview();
+      showToast('تم تحميل مثال Qoutshajan للتجربة');
     }
+
+    /* ================================================================
+       EXPORT / COPY IMAGE VIA html-to-image (Crisp Arabic!)
+    ================================================================ */
+    async function captureCardAsDataUrl() {
+      await document.fonts.ready;
+      return await htmlToImage.toPng(els.reportCard, {
+        pixelRatio: 2.5,
+        cacheBust: true,
+        backgroundColor: '#f4f7fb'
+      });
+    }
+
+    els.downloadBtn.addEventListener('click', async () => {
+      try {
+        showToast('جاري تجهيز صورة التقرير بجودة عالية...', '⏳');
+        const dataUrl = await captureCardAsDataUrl();
+        const link = document.createElement('a');
+        const safeName = (els.studentName.value.trim() || 'Student').replace(/[^a-zA-Z0-9\u0600-\u06FF_-]/g, '_');
+        link.download = `Report_${safeName}.png`;
+        link.href = dataUrl;
+        link.click();
+        showToast('تم تحميل التقرير بنجاح! 🎉');
+      } catch (err) {
+        console.error(err);
+        showToast('حدث خطأ أثناء تحميل الصورة', '❌');
+      }
+    });
+
+    els.copyImgBtn.addEventListener('click', async () => {
+      try {
+        showToast('جاري نسخ صورة التقرير...', '⏳');
+        const dataUrl = await captureCardAsDataUrl();
+        const blob = await (await fetch(dataUrl)).blob();
+        await navigator.clipboard.write([
+          new ClipboardItem({ 'image/png': blob })
+        ]);
+        showToast('تم نسخ الصورة! الصقها مباشرة في واتساب 📋');
+      } catch (err) {
+        console.error(err);
+        showToast('المتصفح يمنع نسخ الصورة هنا، استخدم زر التحميل (PNG)', '⚠️');
+      }
+    });
 
     /* ================================================================
        EVENT LISTENERS
     ================================================================ */
     const liveInputs = [
-      els.studentName, els.initialLevel, els.currentLevel,
+      els.studentName, els.initialLevel,
       els.reviewRate, els.reviewNote,
       els.speakingRate, els.exceedPercent, els.speakingSubtitle,
       els.classesCount, els.classesSubtitle,
@@ -1332,55 +1325,61 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       els.strengthsInput, els.nextStepsInput
     ];
 
-    liveInputs.forEach(input => input.addEventListener('input', syncPreview));
+    liveInputs.forEach(input => {
+      if (input) input.addEventListener('input', syncPreview);
+    });
 
-    // Monthly average & Date range automatically recalculate graph points
-    els.monthlyAvgClasses.addEventListener('input', () => {
-      recalcPointsFromDuration();
-      generateDatesAndCurves();
+    // Update level-based strength automatically when Current Level changes
+    els.currentLevel.addEventListener('input', () => {
+      updateStrengthForCurrentLevel();
+      syncPreview();
     });
-    els.dateFrom.addEventListener('change', () => {
-      recalcPointsFromDuration();
-      generateDatesAndCurves();
+
+    // Update chart points automatically when dates or monthly average change
+    [els.dateFrom, els.dateTo, els.monthlyAvgClasses].forEach(input => {
+      input.addEventListener('change', () => {
+        recalcPointsFromDuration();
+        generateDatesAndCurves();
+        syncPreview();
+      });
     });
-    els.dateTo.addEventListener('change', () => {
-      recalcPointsFromDuration();
-      generateDatesAndCurves();
-    });
+
+    els.speakingRate.addEventListener('change', generateDatesAndCurves);
 
     els.chartPointsSlider.addEventListener('input', () => {
       els.chartPointsCount.value = els.chartPointsSlider.value;
       generateDatesAndCurves();
     });
-    els.chartPointsCount.addEventListener('input', () => {
+    els.chartPointsCount.addEventListener('change', () => {
       els.chartPointsSlider.value = els.chartPointsCount.value;
       generateDatesAndCurves();
     });
 
-    // Quick Date Range Presets
     document.querySelectorAll('.range-preset-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const days = parseInt(btn.getAttribute('data-range-days'), 10);
-        const end = new Date('2026-12-28T00:00:00');
+        const days = parseInt(btn.getAttribute('data-range-days'), 10) || 60;
+        const end = els.dateTo.value ? new Date(els.dateTo.value) : new Date();
         const start = new Date(end.getTime() - days * 86400000);
-        els.dateFrom.value = formatDateISO(start);
-        els.dateTo.value = formatDateISO(end);
+        els.dateFrom.value = start.toISOString().split('T')[0];
+        els.dateTo.value = end.toISOString().split('T')[0];
         recalcPointsFromDuration();
         generateDatesAndCurves();
-        showToast(`تم ضبط الفترة على ${btn.textContent.trim()} (${els.chartPointsCount.value} نقطة)`);
+        syncPreview();
       });
     });
 
-    els.parseBtn.addEventListener('click', () => parseMagicMirrorText(els.rawPasteInput.value));
-    els.clearPasteBtn.addEventListener('click', () => { els.rawPasteInput.value = ''; });
-    els.loadSampleBtn.addEventListener('click', () => {
-      els.rawPasteInput.value = SAMPLE_RAW_TEXT;
-      loadDefaultQoutshajan();
-      showToast('تم تحميل بيانات المثال (Qoutshajan)');
-    });
     els.regenCurveBtn.addEventListener('click', () => {
+      recalcPointsFromDuration();
       generateDatesAndCurves();
-      showToast('تم تحديث تواريخ ومنحنى الشارت!');
+      syncPreview();
+      showToast('تم تحديث التواريخ والمنحنى بنجاح');
+    });
+
+    els.parseBtn.addEventListener('click', () => parseMagicMirrorText(els.rawPasteInput.value));
+    els.loadSampleBtn.addEventListener('click', loadSampleQoutshajan);
+    els.clearPasteBtn.addEventListener('click', () => {
+      els.rawPasteInput.value = '';
+      els.rawPasteInput.focus();
     });
 
     // Dark / Light Mode Toggle
@@ -1388,8 +1387,8 @@ Teacher Preference: The teacher is not fixed. Prefer female teachers`;
       document.documentElement.classList.toggle('dark');
     });
 
-    // Initialize on load
-    window.addEventListener('DOMContentLoaded', loadDefaultQoutshajan);
+    // Initialize empty state on first load
+    window.addEventListener('DOMContentLoaded', initEmptyState);
   </script>
 </body>
 </html>
